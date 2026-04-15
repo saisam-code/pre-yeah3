@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Yeah - About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Pre-<span>Yeah</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="roles.html" data-branch-link="roles.html">Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html">Beyond</a>
+      <a href="about.html" class="active">About</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="nav-login-btn" class="btn btn-outline btn-sm" onclick="openLoginModal()">Login</button>
+      <button class="nav-hamburger" onclick="openDrawer()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" onclick="closeDrawer()"><i class="fa fa-times"></i></button>
+      <a href="index.html"><i class="fa fa-home"></i> Home</a>
+      <a href="roles.html" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+      <a href="about.html" class="active"><i class="fa fa-info-circle"></i> About</a>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><i class="fa fa-home"></i>Home</a>
+      <a href="roles.html" class="bottom-nav-item" data-branch-link="roles.html"><i class="fa fa-briefcase"></i>Roles</a>
+      <a href="beyond.html" class="bottom-nav-item" data-branch-link="beyond.html"><i class="fa fa-compass"></i>Beyond</a>
+      <a href="about.html" class="bottom-nav-item active"><i class="fa fa-info-circle"></i>About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <div class="hero-badge">About Pre-Yeah</div>
+      <h1>Built for <span>NBKRIST Students</span></h1>
+      <p>A career guidance platform made for engineering students at NBKRIST — giving you a clear, branch-specific roadmap from day one of college to placement day.</p>
+      <div class="about-hero-pills">
+        <span><i class="fa fa-map-signs"></i> Branch-Specific</span>
+        <span><i class="fa fa-route"></i> Year-by-Year Roadmaps</span>
+        <span><i class="fa fa-users"></i> Built by Students</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-wrap">
+
+    <!-- WHY THIS EXISTS -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-lightbulb"></i></div>
+        <div>
+          <h2>Why Pre-Yeah Exists</h2>
+          <p class="about-section-sub">The problem we set out to solve</p>
+        </div>
+      </div>
+      <p>Most engineering students spend their first two years unsure of what career path to take, which skills to build, or even what roles exist in their field. By the time placements arrive, it feels too late to course-correct.</p>
+      <p>Pre-Yeah was built to fix that — give every NBKRIST student a clear picture of where you can go, what it takes to get there, and how to start building toward it from year one. No fluff, no generic advice. Just branch-specific, role-specific guidance that actually applies to you.</p>
+    </div>
+
+    <!-- WHAT PRE-YEAH GIVES YOU — directly answers the problems above -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-circle-check"></i></div>
+        <div>
+          <h2>What Pre-Yeah Gives You</h2>
+          <p class="about-section-sub">Every problem, solved</p>
+        </div>
+      </div>
+      <div class="about-problems-grid">
+        <div class="apg-item">
+          <div class="apg-problem"><i class="fa fa-circle-question"></i> "I don't know what roles exist"</div>
+          <div class="apg-solution"><i class="fa fa-arrow-right"></i> Browse roles filtered by your branch</div>
+        </div>
+        <div class="apg-item">
+          <div class="apg-problem"><i class="fa fa-circle-question"></i> "I don't know what skills to learn"</div>
+          <div class="apg-solution"><i class="fa fa-arrow-right"></i> Each role shows required skills</div>
+        </div>
+        <div class="apg-item">
+          <div class="apg-problem"><i class="fa fa-circle-question"></i> "I don't know when to start"</div>
+          <div class="apg-solution"><i class="fa fa-arrow-right"></i> Year-by-year roadmap from day one</div>
+        </div>
+        <div class="apg-item">
+          <div class="apg-problem"><i class="fa fa-circle-question"></i> "I don't know who to ask"</div>
+          <div class="apg-solution"><i class="fa fa-arrow-right"></i> Real advice from seniors and alumni</div>
+        </div>
+        <div class="apg-item">
+          <div class="apg-problem"><i class="fa fa-circle-question"></i> "I'm scared of choosing wrong"</div>
+          <div class="apg-solution"><i class="fa fa-arrow-right"></i> Explore freely before committing</div>
+        </div>
+        <div class="apg-item">
+          <div class="apg-problem"><i class="fa fa-circle-question"></i> "Generic internet advice doesn't help"</div>
+          <div class="apg-solution"><i class="fa fa-arrow-right"></i> College-specific, branch-specific guidance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHO IS IT FOR -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-users"></i></div>
+        <div>
+          <h2>Who Is It For</h2>
+          <p class="about-section-sub">Three types of users, one platform</p>
+        </div>
+      </div>
+      <div class="about-user-cards">
+        <div class="about-user-card">
+          <div class="auc-icon"><i class="fa fa-graduation-cap"></i></div>
+          <div class="auc-body">
+            <strong>Students</strong>
+            <span>Register with your Gmail or NBKRIST email, pick your branch, and get a personalised career hub. Explore roles, track your interests, and discover leadership opportunities.</span>
+          </div>
+        </div>
+        <div class="about-user-card">
+          <div class="auc-icon auc-icon--guide"><i class="fa fa-compass"></i></div>
+          <div class="auc-body">
+            <strong>Guides</strong>
+            <span>Senior students or alumni from NBKRIST who mentor others. Share your experiences, add guidance for roles in your branch, and help juniors find their path.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-rocket"></i></div>
+        <div>
+          <h2>What Pre-Yeah Offers</h2>
+          <p class="about-section-sub">Everything you need, nothing you don't</p>
+        </div>
+      </div>
+      <div class="about-features-grid">
+        <div class="about-feature-card">
+          <i class="fa fa-code-branch"></i>
+          <strong>Branch-Filtered Roles</strong>
+          <span>Your registered branch is your default view. Explore others freely, but commit only within your stream.</span>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa fa-map"></i>
+          <strong>Role Detail &amp; Roadmaps</strong>
+          <span>Full breakdown per role — overview, skills, curated resources, and a year-by-year roadmap.</span>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa fa-bookmark"></i>
+          <strong>Commitment Tracking</strong>
+          <span>Mark a role as committed or exploring. Your choice is recorded — changing it triggers a warning so it stays meaningful.</span>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa fa-trophy"></i>
+          <strong>Leadership Opportunities</strong>
+          <span>Clubs, competitions, and positions filtered to your branch — build your profile beyond academics.</span>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa fa-layer-group"></i>
+          <strong>Core vs Non-Core Clarity</strong>
+          <span>Know which roles align directly with your branch and which are open to all streams.</span>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa fa-plus-circle"></i>
+          <strong>Request a Role</strong>
+          <span>Can't find a role? Submit a request with a name and summary — the admin reviews and adds it for everyone.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT'S INSIDE A ROLE -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-file-lines"></i></div>
+        <div>
+          <h2>What You'll Find Inside Each Role</h2>
+          <p class="about-section-sub">Every role card opens a detailed page</p>
+        </div>
+      </div>
+      <div class="about-role-inside">
+        <div class="ari-item"><i class="fa fa-circle-info"></i><span>Role overview — what this job actually involves</span></div>
+        <div class="ari-item"><i class="fa fa-wrench"></i><span>Required skills — technical and soft skills you need</span></div>
+        <div class="ari-item"><i class="fa fa-graduation-cap"></i><span>Learning path — what to learn in each year of college</span></div>
+        <div class="ari-item"><i class="fa fa-comment-dots"></i><span>Real advice — from seniors and alumni who've been there</span></div>
+        <div class="ari-item"><i class="fa fa-triangle-exclamation"></i><span>Common mistakes — what to avoid based on real experiences</span></div>
+        <div class="ari-item"><i class="fa fa-link"></i><span>Resources — YouTube playlists, PDFs, websites, courses</span></div>
+        <div class="ari-item"><i class="fa fa-calendar-days"></i><span>Year-by-year roadmap — what to do in 1st, 2nd, 3rd, and 4th year</span></div>
+      </div>
+    </div>
+
+    <!-- HOW TO USE -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-map-location-dot"></i></div>
+        <div>
+          <h2>How to Use Pre-Yeah</h2>
+          <p class="about-section-sub">Seven steps to get started</p>
+        </div>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Register or Log In</strong>
+            <span>Click Login in the navigation. On the Register tab, choose Student and fill in your name, email (Gmail or @nbkrist.org), password, and branch. Your branch becomes your default view across the app.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Pick Your Branch on the Home Page</strong>
+            <span>Your registered branch is highlighted with a "Your Branch" badge. Tap it to go straight to your roles. You can tap any other branch to explore it too — no restrictions on browsing.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Explore Roles</strong>
+            <span>Browse roles for your branch. Use filters to see Core or Non-Core only, or search by name. Tap any card — you'll be asked if you're committed or just exploring before the full details open.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Explore Other Branches Freely</strong>
+            <span>You can browse and read roles from any branch. But committing to a role outside your registered branch is blocked — your interest profile stays focused on your stream.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Check Leadership Opportunities</strong>
+            <span>Head to the Leadership tab to find clubs, competitions, and positions relevant to your branch. Tap any card to see how to get involved.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <strong>Request a Missing Role</strong>
+            <span>Scroll to the bottom of the Roles page and tap "Request a Role". Fill in the role name and a brief summary — the admin will review it.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">7</div>
+          <div class="step-body">
+            <strong>Come Back as You Grow</strong>
+            <span>Pre-Yeah is most useful when revisited each year. Your roadmap evolves — check back each semester to see what's next and adjust your focus.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNTS & ACCESS -->
+    <div class="about-section anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-lock"></i></div>
+        <div>
+          <h2>Accounts &amp; Access</h2>
+          <p class="about-section-sub">How to get in and what you can do</p>
+        </div>
+      </div>
+      <div class="about-access-table">
+        <div class="aat-row aat-head">
+          <span>Account Type</span>
+          <span>How to Get Access</span>
+          <span>What You Can Do</span>
+        </div>
+        <div class="aat-row">
+          <span><i class="fa fa-graduation-cap"></i> Student</span>
+          <span>Register with any Gmail or @nbkrist.org email. Instant access.</span>
+          <span>Explore roles, track commitment, request new roles, view roadmaps.</span>
+        </div>
+        <div class="aat-row">
+          <span><i class="fa fa-compass"></i> Guide</span>
+          <span>Must use @nbkrist.org email. Submitted for admin review.</span>
+          <span>Add guidance, manage role content, contribute roadmaps for your branch.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILT BY -->
+    <div class="about-section about-built-by anim-reveal">
+      <div class="about-section-header">
+        <div class="about-section-icon"><i class="fa fa-heart"></i></div>
+        <div>
+          <h2>Built by NBKRIST Students, For NBKRIST Students</h2>
+          <p class="about-section-sub">Community-driven, college-specific</p>
+        </div>
+      </div>
+      <p>Pre-Yeah is created by students, for students — under the guidance of HODs, faculty, seniors, alumni, and industry experts. Every piece of advice comes from people who know your college, your curriculum, and your challenges.</p>
+      <div class="about-built-tags">
+        <span><i class="fa fa-user-tie"></i> HODs &amp; Faculty</span>
+        <span><i class="fa fa-user-graduate"></i> Seniors &amp; Alumni</span>
+        <span><i class="fa fa-briefcase"></i> Industry Experts</span>
+        <span><i class="fa fa-building-columns"></i> NBKRIST Community</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="about-cta anim-reveal">
+      <div class="about-cta-inner">
+        <p class="about-cta-label">Your career clarity starts here</p>
+        <h2>Ready to find your <span>path?</span></h2>
+        <p>Pick your branch and start exploring roles, roadmaps, and leadership opportunities built for NBKRIST students.</p>
+        <button class="btn btn-primary" onclick="location.href='index.html'">
+          Get Started <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="nav.js"></script>
+  <script src="login-modal.js"></script>
+  <script>
+    initTheme();
+    const _themeBtn = document.getElementById("theme-toggle");
+    if (_themeBtn) _themeBtn.innerHTML = document.body.classList.contains("dark") ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+    
+    applyBranchToNav();
+
+    // Scroll-triggered animations
+    const _obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          _obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".anim-reveal").forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.07) + "s";
+      _obs.observe(el);
+    });
+
+    // Stagger children inside revealed sections
+    document.querySelectorAll(".step-item, .about-user-card, .about-feature-card, .ari-item, .aat-row:not(.aat-head), .about-built-tags span, .apg-item").forEach((el, i) => {
+      el.classList.add("anim-child");
+      el.style.transitionDelay = (i * 0.05) + "s";
+    });
+    const _childObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); _childObs.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+    document.querySelectorAll(".anim-child").forEach(el => _childObs.observe(el));
+  </script>
+</body>
+</html>

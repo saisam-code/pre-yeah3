@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Yeah Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Pre-<span>Yeah</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="roles.html" data-branch-link="roles.html">Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html">Beyond</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="nav-login-btn" style="display:none;" class="btn btn-outline btn-sm" onclick="openLoginModal()">Login</button>
+      <button class="nav-hamburger" onclick="openDrawer()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-panel" id="drawer-panel">
+      <button class="nav-drawer-close" onclick="closeDrawer()"><i class="fa fa-times"></i></button>
+      <!-- Default: regular user links (shown before login) -->
+      <div id="drawer-user-links">
+        <a href="index.html"><i class="fa fa-home"></i> Home</a>
+        <a href="roles.html" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+        <a href="beyond.html" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+        <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+        <hr class="nav-drawer-divider">
+        <a href="admin.html" class="active"><i class="fa fa-lock"></i> Admin</a>
+      </div>
+      <!-- Admin links (shown after login) -->
+      <div id="drawer-admin-links" style="display:none;">
+        <a href="index.html"><i class="fa fa-home"></i> Home</a>
+        <a href="roles.html" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+        <a href="beyond.html" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+        <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+        <hr class="nav-drawer-divider">
+        <a onclick="showSection('dashboard');closeDrawer();" style="cursor:pointer;"><i class="fa fa-chart-bar"></i> Dashboard</a>
+        <a onclick="showSection('roles');closeDrawer();" style="cursor:pointer;"><i class="fa fa-cog"></i> Manage Roles</a>
+        <a onclick="showSection('branches');closeDrawer();" style="cursor:pointer;"><i class="fa fa-school"></i> Branches</a>
+        <a onclick="showSection('beyond');closeDrawer();" style="cursor:pointer;"><i class="fa fa-compass"></i> Beyond</a>
+        <a onclick="showSection('guidance');closeDrawer();" style="cursor:pointer;"><i class="fa fa-map"></i> Guidance</a>
+        <a onclick="showSection('requests');closeDrawer();" style="cursor:pointer;"><i class="fa fa-envelope"></i> Role Requests</a>
+        <a onclick="showSection('interest');closeDrawer();" style="cursor:pointer;"><i class="fa fa-chart-bar"></i> Role Interest</a>
+        <a onclick="showSection('guides');closeDrawer();" style="cursor:pointer;"><i class="fa fa-compass"></i> Guide Requests</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <!-- Default: regular user bottom nav (shown before login) -->
+    <div class="bottom-nav-items" id="bottom-nav-user">
+      <a href="index.html" class="bottom-nav-item"><i class="fa fa-home"></i>Home</a>
+      <a href="roles.html" class="bottom-nav-item"><i class="fa fa-briefcase"></i>Roles</a>
+      <a href="beyond.html" class="bottom-nav-item"><i class="fa fa-compass"></i>Beyond</a>
+      <a href="admin.html" class="bottom-nav-item active"><i class="fa fa-lock"></i>Admin</a>
+    </div>
+    <!-- Admin bottom nav (shown after login) -->
+    <div class="bottom-nav-items" id="bottom-nav-admin" style="display:none;">
+      <a class="bottom-nav-item active" onclick="showSection('dashboard')" style="cursor:pointer;"><i class="fa fa-chart-bar"></i>Dashboard</a>
+      <a class="bottom-nav-item" onclick="showSection('roles')" style="cursor:pointer;"><i class="fa fa-briefcase"></i>Roles</a>
+      <a class="bottom-nav-item" onclick="showSection('branches')" style="cursor:pointer;"><i class="fa fa-school"></i>Branches</a>
+      <a class="bottom-nav-item" onclick="showSection('beyond')" style="cursor:pointer;"><i class="fa fa-compass"></i>Beyond</a>
+      <a class="bottom-nav-item" onclick="showSection('guidance')" style="cursor:pointer;"><i class="fa fa-map"></i>Guidance</a>
+    </div>
+  </nav>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" style="display:none;">
+    <div class="login-wrap">
+      <div class="login-card">
+        <h2>Admin Login</h2>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-user" placeholder="admin@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••">
+        </div>
+        <p id="login-error" style="color:#ef4444;font-size:0.85rem;margin-bottom:0.75rem;display:none;">Invalid credentials</p>
+        <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Login</button>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;text-align:center;">Contact your administrator for access.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin-panel" style="display:none;">
+
+    <!-- Mobile section nav (visible only on small screens) -->
+    <div class="mobile-section-nav" id="admin-mobile-nav">
+      <button class="msn-btn active" onclick="showSection('dashboard')"><i class="fa fa-chart-bar"></i> Dashboard</button>
+      <button class="msn-btn" onclick="showSection('roles')"><i class="fa fa-crosshairs"></i> Roles</button>
+      <button class="msn-btn" onclick="showSection('branches')"><i class="fa fa-school"></i> Branches</button>
+      <button class="msn-btn" onclick="showSection('leadership')"><i class="fa fa-medal"></i> Beyond</button>
+      <button class="msn-btn" onclick="showSection('guidance')"><i class="fa fa-map"></i> Guidance</button>
+      <button class="msn-btn" onclick="showSection('requests')"><i class="fa fa-envelope"></i> Requests</button>
+      <button class="msn-btn" onclick="showSection('interest')"><i class="fa fa-chart-bar"></i> Interest</button>
+      <button class="msn-btn" onclick="showSection('guides')"><i class="fa fa-compass"></i> Guides</button>
+    </div>
+
+    <div class="admin-layout">
+      <div class="sidebar">
+        <h3>Admin Panel</h3>
+        <div class="sidebar-link active" onclick="showSection('dashboard')"><i class="fa fa-chart-bar"></i> Dashboard</div>
+        <div class="sidebar-link" onclick="showSection('roles')"><i class="fa fa-crosshairs"></i> Manage Roles</div>
+        <div class="sidebar-link" onclick="showSection('branches')"><i class="fa fa-school"></i> Manage Branches</div>
+        <div class="sidebar-link" onclick="showSection('leadership')"><i class="fa fa-medal"></i> Beyond</div>
+        <div class="sidebar-link" onclick="showSection('guidance')"><i class="fa fa-map"></i> Guidance</div>
+        <div class="sidebar-link" onclick="showSection('requests')"><i class="fa fa-envelope"></i> Role Requests <span id="req-badge" style="display:none;background:var(--accent);color:#fff;font-size:0.68rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:20px;margin-left:0.4rem;"></span></div>
+        <div class="sidebar-link" onclick="showSection('interest')"><i class="fa fa-chart-bar"></i> Role Interest</div>
+        <div class="sidebar-link" onclick="showSection('guides')"><i class="fa fa-compass"></i> Guide Requests <span id="guide-badge" style="display:none;background:var(--danger);color:#fff;font-size:0.68rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:20px;margin-left:0.4rem;"></span></div>
+      </div>
+
+      <div class="admin-content">
+        <!-- DASHBOARD -->
+        <div id="sec-dashboard">
+          <h2>Dashboard</h2>
+          <div class="stats" id="stats"></div>
+          <p style="color:var(--muted);font-size:0.9rem;">Use the sidebar to manage roles and branches.</p>
+        </div>
+
+        <!-- ROLES -->
+        <div id="sec-roles" style="display:none;">
+          <div class="admin-header">
+            <h2>Manage Roles</h2>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <select id="filter-roles-branch" class="filter-select" onchange="renderRolesTable()">
+                <option value="all">All Branches</option>
+              </select>
+              <button class="btn btn-primary" onclick="openRoleModal()">+ Add Role</button>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th><th>Branch</th><th>Type</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="roles-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- BRANCHES -->
+        <div id="sec-branches" style="display:none;">
+          <div class="admin-header">
+            <h2>Manage Branches</h2>
+            <button class="btn btn-primary" onclick="openBranchModal()">+ Add Branch</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Branch Name</th><th>Roles Count</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="branches-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- LEADERSHIP -->
+        <div id="sec-leadership" style="display:none;">
+          <div class="admin-header">
+            <h2>Manage Beyond</h2>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <select id="filter-lead-branch" class="filter-select" onchange="renderLeadTable()">
+                <option value="all">All Branches</option>
+              </select>
+              <button class="btn btn-primary" onclick="openLeadModal()">+ Add Entry</button>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Title</th><th>Branch</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="lead-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- GUIDANCE -->
+        <div id="sec-guidance" style="display:none;">
+          <div class="admin-header">
+            <h2>Manage Guidance</h2>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <select id="filter-guid-branch" class="filter-select" onchange="renderGuidTable()">
+                <option value="all">All Branches</option>
+              </select>
+              <button class="btn btn-primary" onclick="openGuidModal()">+ Add Entry</button>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Title</th><th>Branch</th><th>Role</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="guid-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- ROLE REQUESTS -->
+        <div id="sec-requests" style="display:none;">
+          <div class="admin-header">
+            <h2>Role Requests</h2>
+            <button class="btn btn-danger btn-sm" onclick="clearRoleRequests()">Clear All</button>
+          </div>
+          <div id="requests-list"></div>
+        </div>
+
+        <!-- ROLE INTEREST RANKING -->
+        <div id="sec-interest" style="display:none;">
+          <div class="admin-header">
+            <h2>Role Interest Ranking</h2>
+            <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+              <select id="filter-interest-branch" class="filter-select" onchange="renderInterest()">
+                <option value="all">All Branches</option>
+              </select>
+              <select id="filter-interest-type" class="filter-select" onchange="renderInterest()">
+                <option value="all">All Interest</option>
+                <option value="committed">Committed Only</option>
+                <option value="exploring">Exploring Only</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="exportInterestCSV()"><i class="fa fa-download"></i> Export CSV</button>
+            </div>
+          </div>
+          <div id="interest-list"></div>
+        </div>
+
+        <!-- GUIDE REQUESTS -->
+        <div id="sec-guides" style="display:none;">
+          <div class="admin-header">
+            <h2>Guide Requests</h2>
+          </div>
+          <div id="guides-list"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSIGN ROLES MODAL -->
+  <div class="modal-overlay" id="assign-roles-modal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <div>
+          <h2>Assign Roles</h2>
+          <p class="modal-sub">Select roles for this <span id="assign-roles-branch"></span> guide.</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('assign-roles-modal')"><i class="fa fa-times"></i></button>
+      </div>
+      <input type="hidden" id="assign-guide-id">
+      <div id="assign-roles-checklist" style="max-height:280px;overflow-y:auto;padding:0.25rem 0;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('assign-roles-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAssignedRoles()">Save Roles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE MODAL -->
+  <div class="modal-overlay" id="role-modal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <h2 id="role-modal-title">Add Role</h2>
+        <button class="modal-close" onclick="closeModal('role-modal')"><i class="fa fa-times"></i></button>
+      </div>
+      <input type="hidden" id="role-id">
+
+      <!-- ── Basic Info ── -->
+      <div class="role-form-section">
+        <div class="role-form-section-title">Basic Info</div>
+        <div class="form-group">
+          <label>Role Title</label>
+          <input type="text" id="role-title" placeholder="e.g. Software Engineer">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Branch</label>
+            <select id="role-branch"></select>
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="role-type">
+              <option value="core">Core</option>
+              <option value="non-core">Non-Core</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="role-desc" placeholder="Brief description of the role" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+
+      <!-- ── Role Guidance ── -->
+      <div class="role-form-section">
+        <div class="role-form-section-title">Guidance</div>
+        <div class="form-group">
+          <label>Overview</label>
+          <textarea id="role-guidance-overview" placeholder="Short summary shown on the role card" style="min-height:60px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Steps to Get There <span class="label-hint">(one per line)</span></label>
+          <textarea id="role-guidance-steps" placeholder="Master DSA&#10;Build projects&#10;Target internships" style="min-height:90px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Key Skills <span class="label-hint">(one per line)</span></label>
+          <textarea id="role-guidance-skills" placeholder="Python&#10;Machine Learning&#10;SQL"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Resources <span class="label-hint">(one per line — use <code>Label|https://url</code> for links)</span></label>
+          <textarea id="role-guidance-resources" placeholder="LeetCode|https://leetcode.com&#10;Any plain text resource"></textarea>
+        </div>
+      </div>
+
+      <!-- ── Roadmap Entries ── -->
+      <div class="role-form-section">
+        <div class="role-form-section-title" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Roadmap</span>
+          <button class="btn btn-primary btn-sm" type="button" onclick="addRoadmapEntry()">+ Add Step</button>
+        </div>
+        <p class="label-hint" style="margin-bottom:0.75rem;">Year-by-year or milestone roadmap specific to this role.</p>
+        <div id="roadmap-entries"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('role-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="doSaveRole()">Save Role</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANCH MODAL -->
+  <div class="modal-overlay" id="branch-modal">
+    <div class="modal">
+      <h2>Add Branch</h2>
+      <div class="form-group">
+        <label>Branch Name</label>
+        <input type="text" id="branch-name" placeholder="e.g. MECH">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('branch-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="doSaveBranch()">Add Branch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERSHIP MODAL -->
+  <div class="modal-overlay" id="lead-modal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <h2 id="lead-modal-title">Add Beyond Entry</h2>
+        <button class="modal-close" onclick="closeModal('lead-modal')"><i class="fa fa-times"></i></button>
+      </div>
+      <input type="hidden" id="lead-id">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="lead-title" placeholder="e.g. Open Source Maintainer">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Branch</label>
+          <select id="lead-branch"></select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="lead-category">
+            <option value="college">In College</option>
+            <option value="startup">Startups</option>
+            <option value="gate">GATE &amp; Higher Studies</option>
+            <option value="national">National</option>
+            <option value="international">International</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="lead-desc" placeholder="Brief description of this opportunity" style="min-height:70px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>How to Get There</label>
+        <textarea id="lead-howto" placeholder="Steps to achieve this opportunity" style="min-height:90px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Key Skills <span class="label-hint">(one per line, optional)</span></label>
+        <textarea id="lead-skills" placeholder="Python&#10;Machine Learning&#10;SQL" style="min-height:70px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Resources <span class="label-hint">(one per line — use <code>Label|https://url</code> for links, optional)</span></label>
+        <textarea id="lead-resources" placeholder="LeetCode|https://leetcode.com&#10;Any plain text resource" style="min-height:70px;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('lead-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="doSaveLead()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDANCE MODAL -->
+  <div class="modal-overlay" id="guid-modal">
+    <div class="modal">
+      <h2 id="guid-modal-title">Add Guidance Entry</h2>
+      <input type="hidden" id="guid-id">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="guid-title" placeholder="e.g. Year 1 — Explore">
+      </div>
+      <div class="form-group">
+        <label>Branch</label>
+        <select id="guid-branch" onchange="updateGuidRoles()"></select>
+      </div>
+      <div class="form-group">
+        <label>Specific Role <span style="font-weight:400;color:var(--muted)">(optional — leave blank for branch-wide)</span></label>
+        <select id="guid-role">
+          <option value="">All roles in this branch</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Icon (text label)</label>
+        <input type="text" id="guid-icon" placeholder="e.g. target" maxlength="20">
+      </div>
+      <div class="form-group">
+        <label>Bullet Points <span style="font-weight:400;color:var(--muted)">(one per line)</span></label>
+        <textarea id="guid-points" placeholder="Learn C/C++&#10;Build a GitHub profile&#10;Join the coding club" style="min-height:110px;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('guid-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="doSaveGuid()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="supabase.js"></script>
+  <script src="nav.js"></script>
+  <!-- login-modal.js intentionally excluded — admin has its own login screen -->
+  <script>
+    initTheme();
+    const _themeBtn = document.getElementById("theme-toggle");
+    if (_themeBtn) _themeBtn.innerHTML = document.body.classList.contains("dark") ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+
+    // ── shared data cache ──────────────────────────────────────
+    let _cache = null;
+    async function getCache() {
+      if (!_cache) _cache = await getData();
+      return _cache;
+    }
+    function invalidateCache() { _cache = null; }
+
+    // ── Auth ──────────────────────────────────────────────────
+    async function doLogin() {
+      const email = document.getElementById("login-user").value.trim();
+      const pass  = document.getElementById("login-pass").value;
+      const ok = await adminLogin(email, pass);
+      if (ok) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-panel").style.display = "block";
+        switchToAdminNav();
+        _showAdminChip();
+        await renderAll();
+      } else {
+        document.getElementById("login-error").style.display = "block";
+      }
+    }
+
+    document.getElementById("login-pass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+
+    async function init() {
+      const { data: sessionData } = await _sb.auth.getSession();
+      if (sessionData.session) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-panel").style.display = "block";
+        switchToAdminNav();
+        _showAdminChip();
+        await renderAll();
+      } else {
+        document.getElementById("login-screen").style.display = "block";
+      }
+    }
+
+    // Inject a simple admin chip + sign-out into nav-right (no login-modal.js needed)
+    function _showAdminChip() {
+      const navRight = document.querySelector(".nav-right");
+      if (!navRight || document.getElementById("admin-nav-chip")) return;
+
+      // Hide the standalone theme toggle button
+      const themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) themeBtn.style.display = "none";
+
+      // Hide login button
+      const loginBtn = document.getElementById("nav-login-btn");
+      if (loginBtn) loginBtn.style.display = "none";
+
+      const wrap = document.createElement("div");
+      wrap.id = "admin-nav-chip";
+      wrap.className = "user-dropdown-wrap visible";
+      wrap.style.cssText = "position:relative;display:flex;align-items:center;gap:0.5rem;";
+      wrap.innerHTML = `
+        <button class="user-chip-btn" id="admin-chip-btn" onclick="(function(e){e.stopPropagation();document.getElementById('admin-chip-menu').classList.toggle('open');})(event)">
+          <i class="fa fa-user-circle"></i>
+          <span>Admin</span>
+          <i class="fa fa-chevron-down chip-caret"></i>
+        </button>
+        <div class="user-dropdown-menu" id="admin-chip-menu">
+          <button class="udm-item" onclick="toggleTheme();const lbl=document.getElementById('admin-theme-lbl');lbl.textContent=document.body.classList.contains('dark')?'Light Mode':'Dark Mode';document.getElementById('admin-chip-menu').classList.remove('open');">
+            <i class="fa fa-circle-half-stroke"></i>
+            <span id="admin-theme-lbl">${document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode"}</span>
+          </button>
+          <hr class="udm-divider">
+          <button class="udm-item udm-danger" onclick="_adminSignOut()">
+            <i class="fa fa-right-from-bracket"></i> Sign Out
+          </button>
+        </div>`;
+      
+      // Insert before hamburger
+      const hamburger = navRight.querySelector(".nav-hamburger");
+      if (hamburger) {
+        navRight.insertBefore(wrap, hamburger);
+      } else {
+        navRight.appendChild(wrap);
+      }
+
+      // Close dropdown on outside click
+      document.addEventListener("click", e => {
+        if (!wrap.contains(e.target)) {
+          document.getElementById("admin-chip-menu")?.classList.remove("open");
+        }
+      });
+    }
+
+    async function _adminSignOut() {
+      await adminLogout();
+      location.reload();
+    }
+
+    function switchToAdminNav() {
+      document.getElementById("drawer-user-links").style.display = "none";
+      document.getElementById("drawer-admin-links").style.display = "block";
+      document.getElementById("bottom-nav-user").style.display = "none";
+      document.getElementById("bottom-nav-admin").style.display = "flex";
+    }
+
+    async function showSection(name) {
+      ["dashboard","roles","branches","leadership","guidance","requests","interest","guides"].forEach(s => {
+        document.getElementById("sec-" + s).style.display = s === name ? "block" : "none";
+      });
+      // Sync sidebar
+      document.querySelectorAll(".sidebar-link").forEach((el, i) => {
+        el.classList.toggle("active", ["dashboard","roles","branches","leadership","guidance","requests","interest","guides"][i] === name);
+      });
+      // Sync mobile section nav
+      document.querySelectorAll("#admin-mobile-nav .msn-btn").forEach((el, i) => {
+        el.classList.toggle("active", ["dashboard","roles","branches","leadership","guidance","requests","interest","guides"][i] === name);
+      });
+      // Sync bottom nav
+      const sections = ["dashboard","roles","branches","leadership","guidance"];
+      document.querySelectorAll("#bottom-nav-admin .bottom-nav-item").forEach((el, i) => {
+        el.classList.toggle("active", sections[i] === name);
+      });
+      if (name === "roles")      { await populateFilterSelect("filter-roles-branch"); await renderRolesTable(); }
+      if (name === "branches")   { await renderBranchesTable(); }
+      if (name === "dashboard")  { await renderStats(); }
+      if (name === "leadership") { await populateFilterSelect("filter-lead-branch", true); await renderLeadTable(); }
+      if (name === "guidance")   { await populateFilterSelect("filter-guid-branch", true); await renderGuidTable(); }
+      if (name === "requests")   { renderRoleRequests(); }
+      if (name === "interest")   { await populateInterestBranchFilter(); renderInterest(); }
+      if (name === "guides")     { await renderGuideRequests(); }
+    }
+
+    function renderRoleRequests() {
+      const requests = JSON.parse(localStorage.getItem("pp_role_requests") || "[]");
+      const badge = document.getElementById("req-badge");
+      if (requests.length) { badge.textContent = requests.length; badge.style.display = "inline"; }
+      else { badge.style.display = "none"; }
+      const container = document.getElementById("requests-list");
+      if (!requests.length) {
+        container.innerHTML = `<div class="empty"><div class="icon"><i class="fa fa-inbox"></i></div><p>No role requests yet.</p></div>`;
+        return;
+      }
+      container.innerHTML = `
+        <table class="admin-table">
+          <thead><tr><th>Role Name</th><th>Branch</th><th>Summary</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody>
+            ${requests.map(r => `
+              <tr>
+                <td><strong>${r.name}</strong></td>
+                <td><span class="branch-tag">${r.branch}</span></td>
+                <td style="font-size:0.83rem;color:var(--muted);max-width:320px;">${r.summary}</td>
+                <td style="font-size:0.8rem;color:var(--muted)">${r.date}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="dismissRequest(${r.id})">Dismiss</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function dismissRequest(id) {
+      const requests = JSON.parse(localStorage.getItem("pp_role_requests") || "[]").filter(r => r.id !== id);
+      localStorage.setItem("pp_role_requests", JSON.stringify(requests));
+      renderRoleRequests();
+    }
+
+    function clearRoleRequests() {
+      if (!confirm("Clear all role requests?")) return;
+      localStorage.removeItem("pp_role_requests");
+      renderRoleRequests();
+    }
+
+    async function updateGuideBadge() {
+      const { data } = await _sb.from("guides").select("id").eq("status", "pending");
+      const badge = document.getElementById("guide-badge");
+      const count = data?.length || 0;
+      if (count) { badge.textContent = count; badge.style.display = "inline"; }
+      else { badge.style.display = "none"; }
+    }
+
+    async function renderGuideRequests() {
+      await updateGuideBadge();
+      const guides = await fetchAllGuides();
+      const container = document.getElementById("guides-list");
+      if (!guides?.length) {
+        container.innerHTML = `<div class="empty"><div class="icon"><i class="fa fa-compass"></i></div><p>No guide registrations yet.</p></div>`;
+        return;
+      }
+      container.innerHTML = `
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Branch</th><th>Roles</th><th>Bio</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${guides.map(g => {
+              const roleList = (g.role_names || [g.role_name] || []).filter(Boolean);
+              return `
+              <tr>
+                <td><strong>${g.name}</strong></td>
+                <td style="font-size:0.8rem;color:var(--muted)">${g.email}</td>
+                <td><span class="branch-tag">${g.branch}</span></td>
+                <td style="font-size:0.82rem;">
+                  <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                    ${roleList.map(r => `<span class="detail-tag" style="font-size:0.72rem;">${r}</span>`).join("") || "—"}
+                  </div>
+                </td>
+                <td style="font-size:0.8rem;color:var(--muted);max-width:180px">${g.bio || '—'}</td>
+                <td><span class="guide-status-badge guide-status-${g.status}">${g.status}</span></td>
+                <td>
+                  <div class="table-actions" style="flex-wrap:wrap;gap:0.4rem;">
+                    ${g.status !== 'approved' ? `<button class="btn btn-primary btn-sm" onclick="setGuideStatus('${g.id}','approved')">Approve</button>` : ''}
+                    ${g.status !== 'rejected' ? `<button class="btn btn-danger btn-sm"  onclick="setGuideStatus('${g.id}','rejected')">Reject</button>`  : ''}
+                    <button class="btn btn-outline btn-sm" onclick="openAssignRolesModal('${g.id}','${g.branch}',${JSON.stringify(roleList)})">Assign Roles</button>
+                    <button class="btn btn-danger btn-sm"  onclick="deleteGuide('${g.id}','${g.name}')">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `}).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function setGuideStatus(id, status) {
+      try {
+        await setGuideStatusDB(id, status);
+        await renderGuideRequests();
+      } catch(error) { alert("Error: " + error.message); }
+    }
+
+    async function deleteGuide(id, name) {
+      if (!confirm(`Delete guide "${name}"? This cannot be undone.`)) return;
+      try {
+        await deleteGuideDB(id);
+        await renderGuideRequests();
+      } catch(error) { alert("Error: " + error.message); }
+    }
+
+    async function openAssignRolesModal(guideId, branch, currentRoles) {
+      const data = await getCache();
+      const branchRoles = data.roles.filter(r => r.branch === branch);
+      document.getElementById("assign-guide-id").value = guideId;
+      document.getElementById("assign-roles-branch").textContent = branch;
+      const list = document.getElementById("assign-roles-checklist");
+      list.innerHTML = branchRoles.length
+        ? branchRoles.map(r => `
+            <label style="display:flex;align-items:center;gap:0.6rem;padding:0.45rem 0;font-size:0.88rem;cursor:pointer;">
+              <input type="checkbox" value="${r.title}" ${currentRoles.includes(r.title) ? "checked" : ""}
+                style="width:16px;height:16px;accent-color:var(--primary);">
+              ${r.title}
+            </label>`).join("")
+        : `<p style="color:var(--muted);font-size:0.85rem;">No roles in this branch yet.</p>`;
+      document.getElementById("assign-roles-modal").classList.add("open");
+    }
+
+    async function saveAssignedRoles() {
+      const id = document.getElementById("assign-guide-id").value;
+      const checked = [...document.querySelectorAll("#assign-roles-checklist input:checked")].map(c => c.value);
+      if (!checked.length) { alert("Select at least one role."); return; }
+      try {
+        await updateGuideRoles(id, checked);
+        document.getElementById("assign-roles-modal").classList.remove("open");
+        await renderGuideRequests();
+      } catch(error) { alert("Error: " + error.message); }
+    }
+
+    async function openAssignRolesModal(guideId, branch, currentRoles) {
+      const data = await getCache();
+      const branchRoles = data.roles.filter(r => r.branch === branch);
+      document.getElementById("assign-guide-id").value = guideId;
+      document.getElementById("assign-roles-branch").textContent = branch;
+      const list = document.getElementById("assign-roles-checklist");
+      list.innerHTML = branchRoles.length
+        ? branchRoles.map(r => `
+            <label style="display:flex;align-items:center;gap:0.6rem;padding:0.45rem 0;font-size:0.88rem;cursor:pointer;">
+              <input type="checkbox" value="${r.title}" ${currentRoles.includes(r.title) ? "checked" : ""}
+                style="width:16px;height:16px;accent-color:var(--primary);">
+              ${r.title}
+            </label>`).join("")
+        : `<p style="color:var(--muted);font-size:0.85rem;">No roles in this branch yet.</p>`;
+      document.getElementById("assign-roles-modal").classList.add("open");
+    }
+
+    async function saveAssignedRoles() {
+      const id = document.getElementById("assign-guide-id").value;
+      const checked = [...document.querySelectorAll("#assign-roles-checklist input:checked")].map(c => c.value);
+      if (!checked.length) { alert("Select at least one role."); return; }
+      try {
+        await updateGuideRoles(id, checked);
+        document.getElementById("assign-roles-modal").classList.remove("open");
+        await renderGuideRequests();
+      } catch(error) { alert("Error: " + error.message); }
+    }
+
+    async function populateInterestBranchFilter() {
+      const data = await getCache();
+      const sel = document.getElementById("filter-interest-branch");
+      const current = sel.value;
+      sel.innerHTML = `<option value="all">All Branches</option>` +
+        data.branches.map(b => `<option value="${b}">${b}</option>`).join("");
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+    }
+
+    let _interestCache = null;
+    async function fetchInterestData() {
+      _interestCache = await fetchAllRoleInterest();
+      return _interestCache;
+    }
+
+    async function renderInterest() {
+      const container = document.getElementById("interest-list");
+      container.innerHTML = `<div class="empty"><div class="icon" style="animation:none"><i class="fa fa-spinner fa-spin"></i></div><p>Loading...</p></div>`;
+      const raw = await fetchInterestData();
+      const branchFilter = document.getElementById("filter-interest-branch")?.value || "all";
+      const typeFilter   = document.getElementById("filter-interest-type")?.value   || "all";
+
+      const filtered = raw.filter(e =>
+        (branchFilter === "all" || e.branch === branchFilter) &&
+        (typeFilter === "all" ||
+          (typeFilter === "committed" && e.committed) ||
+          (typeFilter === "exploring" && !e.committed))
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty"><div class="icon"><i class="fa fa-chart-bar"></i></div><p>No interest data yet. Students generate this by tapping role cards after logging in.</p></div>`;
+        return;
+      }
+
+      // Aggregate by role_id
+      const map = {};
+      filtered.forEach(e => {
+        if (!map[e.role_id]) map[e.role_id] = { roleName: e.role_name, branch: e.branch, committed: 0, exploring: 0 };
+        if (e.committed) map[e.role_id].committed++;
+        else map[e.role_id].exploring++;
+      });
+
+      const ranked = Object.values(map)
+        .map(r => ({ ...r, total: r.committed + r.exploring }))
+        .sort((a, b) => b.committed - a.committed || b.total - a.total);
+
+      const maxTotal = ranked[0]?.total || 1;
+
+      container.innerHTML = `
+        <table class="admin-table">
+          <thead>
+            <tr><th>#</th><th>Role</th><th>Branch</th><th><i class="fa fa-fire"></i> Committed</th><th><i class="fa fa-eye"></i> Exploring</th><th>Total</th><th>Interest Bar</th></tr>
+          </thead>
+          <tbody>
+            ${ranked.map((r, i) => {
+              const pct = Math.round((r.committed / (r.total || 1)) * 100);
+              const barWidth = Math.round((r.total / maxTotal) * 100);
+              return `
+                <tr>
+                  <td><strong style="color:var(--primary)">#${i + 1}</strong></td>
+                  <td><strong>${r.roleName}</strong></td>
+                  <td><span class="branch-tag">${r.branch}</span></td>
+                  <td><span style="color:#16a34a;font-weight:700;">${r.committed}</span></td>
+                  <td><span style="color:var(--muted);font-weight:600;">${r.exploring}</span></td>
+                  <td><strong>${r.total}</strong></td>
+                  <td style="min-width:140px;">
+                    <div style="background:var(--border);border-radius:20px;height:8px;overflow:hidden;">
+                      <div style="width:${barWidth}%;height:100%;background:var(--primary);border-radius:20px;"></div>
+                    </div>
+                    <span style="font-size:0.72rem;color:var(--muted);margin-top:2px;display:block;">${pct}% committed</span>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function exportInterestCSV() {
+      const raw = _interestCache || await fetchInterestData();
+      if (!raw.length) { alert("No data to export."); return; }
+      const rows = [["Student Name", "Student Email", "Role", "Branch", "Interest", "Date"]];
+      raw.forEach(e => {
+        rows.push([
+          e.students?.name  || "—",
+          e.students?.email || "—",
+          e.role_name,
+          e.branch,
+          e.committed ? "Committed" : "Exploring",
+          new Date(e.recorded_at).toLocaleDateString()
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `role-interest-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    async function populateFilterSelect(id, includeAll = false) {
+      const data = await getCache();
+      const sel = document.getElementById(id);
+      const current = sel.value;
+      const allOpt = includeAll
+        ? `<option value="all">All Branches</option><option value="All">All Branches (global)</option>`
+        : `<option value="all">All Branches</option>`;
+      sel.innerHTML = allOpt + data.branches.map(b => `<option value="${b}">${b}</option>`).join("");
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+    }
+
+    async function renderAll() { await renderStats(); updateRequestBadge(); await updateGuideBadge(); }
+
+    function updateRequestBadge() {
+      const requests = JSON.parse(localStorage.getItem("pp_role_requests") || "[]");
+      const badge = document.getElementById("req-badge");
+      if (requests.length) { badge.textContent = requests.length; badge.style.display = "inline"; }
+      else { badge.style.display = "none"; }
+    }
+
+    async function renderStats() {
+      const data = await getCache();
+      document.getElementById("stats").innerHTML = `
+        <div class="stat-card" onclick="showSection('branches')" style="cursor:pointer;"><div class="num">${data.branches.length}</div><div class="label">Branches</div></div>
+        <div class="stat-card" onclick="showSection('roles')" style="cursor:pointer;"><div class="num">${data.roles.length}</div><div class="label">Total Roles</div></div>
+        <div class="stat-card" onclick="showSection('roles')" style="cursor:pointer;"><div class="num">${data.roles.filter(r=>r.type==="core").length}</div><div class="label">Core Roles</div></div>
+        <div class="stat-card" onclick="showSection('roles')" style="cursor:pointer;"><div class="num">${data.roles.filter(r=>r.type==="non-core").length}</div><div class="label">Non-Core Roles</div></div>
+        <div class="stat-card" onclick="showSection('leadership')" style="cursor:pointer;"><div class="num">${data.beyond.length}</div><div class="label">Beyond Entries</div></div>
+        <div class="stat-card" onclick="showSection('guidance')" style="cursor:pointer;"><div class="num">${data.guidance.length}</div><div class="label">Guidance Entries</div></div>
+      `;
+    }
+
+    async function renderRolesTable() {
+      const data = await getCache();
+      const branch = document.getElementById("filter-roles-branch")?.value || "all";
+      const rows = data.roles.filter(r => branch === "all" || r.branch === branch);
+      document.getElementById("roles-tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.title}</td>
+          <td><span class="branch-tag">${r.branch}</span></td>
+          <td><span class="type-badge badge-${r.type}">${r.type === "core" ? "Core" : "Non-Core"}</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" onclick="openRoleModal(${r.id})">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="doDeleteRole(${r.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted)">No roles found</td></tr>`;
+    }
+
+    async function renderBranchesTable() {
+      const data = await getCache();
+      document.getElementById("branches-tbody").innerHTML = data.branches.map(b => `
+        <tr>
+          <td><strong>${b}</strong></td>
+          <td>${data.roles.filter(r => r.branch === b).length}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="doDeleteBranch('${b}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // ── Role CRUD ──
+    async function openRoleModal(id = null) {
+      const data = await getCache();
+      document.getElementById("role-modal-title").textContent = id ? "Edit Role" : "Add Role";
+      document.getElementById("role-id").value = id || "";
+      document.getElementById("role-branch").innerHTML = data.branches.map(b => `<option value="${b}">${b}</option>`).join("");
+
+      if (id) {
+        const r = data.roles.find(x => x.id === id);
+        const g = r.guidance;
+        document.getElementById("role-title").value = r.title;
+        document.getElementById("role-branch").value = r.branch;
+        document.getElementById("role-type").value = r.type;
+        document.getElementById("role-desc").value = r.description;
+        document.getElementById("role-guidance-overview").value = g.overview || "";
+        document.getElementById("role-guidance-steps").value = (g.steps || []).join("\n");
+        document.getElementById("role-guidance-skills").value = (g.skills || []).join("\n");
+        document.getElementById("role-guidance-resources").value = (g.resources || []).join("\n");
+        const roadmapItems = data.guidance.filter(gd => gd.roleId === id);
+        document.getElementById("roadmap-entries").innerHTML = "";
+        roadmapItems.forEach(gd => addRoadmapEntry(gd));
+      } else {
+        ["role-title","role-desc","role-guidance-overview","role-guidance-steps","role-guidance-skills","role-guidance-resources"].forEach(f => document.getElementById(f).value = "");
+        document.getElementById("roadmap-entries").innerHTML = "";
+      }
+      document.getElementById("role-modal").classList.add("open");
+    }
+
+    let roadmapCounter = 0;
+    function addRoadmapEntry(existing = null) {
+      const id = ++roadmapCounter;
+      const div = document.createElement("div");
+      div.className = "roadmap-entry";
+      div.dataset.entryId = id;
+      if (existing) div.dataset.guidId = existing.id;
+      div.innerHTML = `
+        <div class="roadmap-entry-header">
+          <input type="text" class="re-icon" value="${existing?.icon || "target"}" maxlength="20" placeholder="e.g. target" title="Icon">
+          <input type="text" class="re-title" value="${existing?.title || ""}" placeholder="e.g. Year 1 — Explore">
+          <button type="button" class="roadmap-entry-remove" onclick="removeRoadmapEntry(${id})"><i class="fa fa-trash"></i></button>
+        </div>
+        <textarea class="re-points" placeholder="One bullet point per line&#10;Learn C/C++&#10;Build a GitHub profile">${existing ? existing.points.join("\n") : ""}</textarea>
+      `;
+      document.getElementById("roadmap-entries").appendChild(div);
+    }
+
+    function removeRoadmapEntry(id) {
+      document.querySelector(`.roadmap-entry[data-entry-id="${id}"]`)?.remove();
+    }
+
+    async function doSaveRole() {
+      const idStr  = document.getElementById("role-id").value;
+      const roleId = idStr ? parseInt(idStr) : null;
+      const toLines = fid => document.getElementById(fid).value.split("\n").map(s => s.trim()).filter(Boolean);
+
+      const role = {
+        title:       document.getElementById("role-title").value.trim(),
+        branch:      document.getElementById("role-branch").value,
+        type:        document.getElementById("role-type").value,
+        description: document.getElementById("role-desc").value.trim(),
+        guidance: {
+          overview:  document.getElementById("role-guidance-overview").value.trim(),
+          steps:     toLines("role-guidance-steps"),
+          skills:    toLines("role-guidance-skills"),
+          resources: toLines("role-guidance-resources"),
+        },
+      };
+      if (!role.title) return alert("Title is required");
+
+      try {
+        const saved = await saveRole(role, roleId);
+        const savedRoleId = saved.id;
+
+        // Save roadmap entries
+        const entries = [...document.querySelectorAll(".roadmap-entry")];
+        const keptIds = new Set();
+        for (const entry of entries) {
+          const icon   = entry.querySelector(".re-icon").value.trim() || "*";
+          const title  = entry.querySelector(".re-title").value.trim();
+          const points = entry.querySelector(".re-points").value.split("\n").map(p => p.trim()).filter(Boolean);
+          if (!title) continue;
+          const existingGuidId = entry.dataset.guidId ? parseInt(entry.dataset.guidId) : null;
+          await saveGuidance({ title, icon, points, branch: role.branch, roleId: savedRoleId }, existingGuidId);
+          if (existingGuidId) keptIds.add(existingGuidId);
+        }
+
+        // Delete removed roadmap entries
+        const data = await getCache();
+        const toDelete = data.guidance.filter(g => g.roleId === savedRoleId && g.id && !keptIds.has(g.id));
+        for (const g of toDelete) await deleteGuidance(g.id);
+
+        invalidateCache();
+        closeModal("role-modal");
+        await renderRolesTable();
+        await renderStats();
+      } catch (err) {
+        alert("Error saving role: " + err.message);
+      }
+    }
+
+    async function doDeleteRole(id) {
+      if (!confirm("Delete this role?")) return;
+      try {
+        await deleteRole(id);
+        invalidateCache();
+        await renderRolesTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    // ── Branch CRUD ──
+    function openBranchModal() {
+      document.getElementById("branch-name").value = "";
+      document.getElementById("branch-modal").classList.add("open");
+    }
+
+    async function doSaveBranch() {
+      const name = document.getElementById("branch-name").value.trim().toUpperCase();
+      if (!name) return alert("Branch name is required");
+      const data = await getCache();
+      if (data.branches.includes(name)) return alert("Branch already exists");
+      try {
+        await saveBranch(name);
+        invalidateCache();
+        closeModal("branch-modal");
+        await renderBranchesTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    async function doDeleteBranch(name) {
+      const data = await getCache();
+      const count = data.roles.filter(r => r.branch === name).length;
+      if (!confirm(`Delete branch "${name}"? This will also delete ${count} role(s) and related entries.`)) return;
+      try {
+        await deleteBranch(name);
+        invalidateCache();
+        await renderBranchesTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    // ── Beyond CRUD ──
+    async function branchOptions(selectedBranch) {
+      const data = await getCache();
+      const opts = [{ v: "All", l: "All Branches" }, ...data.branches.map(b => ({ v: b, l: b }))];
+      return opts.map(o => `<option value="${o.v}" ${o.v === selectedBranch ? "selected" : ""}>${o.l}</option>`).join("");
+    }
+
+    async function renderLeadTable() {
+      const data = await getCache();
+      const branch = document.getElementById("filter-lead-branch")?.value || "all";
+      const rows = data.beyond.filter(l => branch === "all" || l.branch === branch);
+      const CAT_LABELS = {
+        college: "In College",
+        startup: "Startups",
+        gate: "GATE & Higher Studies",
+        national: "National",
+        international: "International"
+      };
+      document.getElementById("lead-tbody").innerHTML = rows.map(l => `
+        <tr>
+          <td>
+            <strong>${l.title}</strong>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">${CAT_LABELS[l.category] || l.category || "—"}</div>
+          </td>
+          <td><span class="branch-tag">${l.branch === "All" ? "All Branches" : l.branch}</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" onclick="openLeadModal(${l.id})">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="doDeleteLead(${l.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="3" style="text-align:center;color:var(--muted)">No entries found</td></tr>`;
+    }
+
+    async function openLeadModal(id = null) {
+      const data = await getCache();
+      document.getElementById("lead-modal-title").textContent = id ? "Edit Beyond Entry" : "Add Beyond Entry";
+      document.getElementById("lead-id").value = id || "";
+      document.getElementById("lead-branch").innerHTML = await branchOptions(id ? data.beyond.find(l => l.id === id).branch : "All");
+      if (id) {
+        const l = data.beyond.find(x => x.id === id);
+        document.getElementById("lead-title").value = l.title;
+        document.getElementById("lead-category").value = l.category || "startup";
+        document.getElementById("lead-desc").value = l.description;
+        document.getElementById("lead-howto").value = l.howto;
+        document.getElementById("lead-skills").value = (l.skills || []).join("\n");
+        document.getElementById("lead-resources").value = (l.resources || []).join("\n");
+      } else {
+        ["lead-title","lead-desc","lead-howto","lead-skills","lead-resources"].forEach(f => document.getElementById(f).value = "");
+        document.getElementById("lead-category").value = "college";
+      }
+      document.getElementById("lead-modal").classList.add("open");
+    }
+
+    async function doSaveLead() {
+      const id = document.getElementById("lead-id").value;
+      const toLines = fid => document.getElementById(fid).value.split("\n").map(s => s.trim()).filter(Boolean);
+      const entry = {
+        title:       document.getElementById("lead-title").value.trim(),
+        branch:      document.getElementById("lead-branch").value,
+        category:    document.getElementById("lead-category").value,
+        description: document.getElementById("lead-desc").value.trim(),
+        howto:       document.getElementById("lead-howto").value.trim(),
+        skills:      toLines("lead-skills"),
+        resources:   toLines("lead-resources"),
+      };
+      if (!entry.title) return alert("Title is required");
+      if (!entry.category) return alert("Category is required");
+      try {
+        await saveBeyond(entry, id ? parseInt(id) : null);
+        invalidateCache();
+        closeModal("lead-modal");
+        await renderLeadTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    async function doDeleteLead(id) {
+      if (!confirm("Delete this beyond entry?")) return;
+      try {
+        await deleteBeyond(id);
+        invalidateCache();
+        await renderLeadTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    // ── Guidance CRUD ──
+    async function renderGuidTable() {
+      const data = await getCache();
+      const branch = document.getElementById("filter-guid-branch")?.value || "all";
+      const rows = data.guidance.filter(g => branch === "all" || g.branch === branch);
+      document.getElementById("guid-tbody").innerHTML = rows.map(g => {
+        const roleName = g.roleId ? (data.roles.find(r => r.id === g.roleId)?.title || "—") : "All roles";
+        return `
+        <tr>
+          <td>${g.icon} ${g.title}</td>
+          <td><span class="branch-tag">${g.branch === "All" ? "All Branches" : g.branch}</span></td>
+          <td style="font-size:0.8rem;color:var(--muted)">${roleName}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" onclick="openGuidModal(${g.id})">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="doDeleteGuid(${g.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `}).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted)">No entries found</td></tr>`;
+    }
+
+    async function openGuidModal(id = null) {
+      const data = await getCache();
+      document.getElementById("guid-modal-title").textContent = id ? "Edit Guidance Entry" : "Add Guidance Entry";
+      document.getElementById("guid-id").value = id || "";
+      const selectedBranch = id ? data.guidance.find(g => g.id === id).branch : "All";
+      document.getElementById("guid-branch").innerHTML = await branchOptions(selectedBranch);
+      await updateGuidRoles(id ? data.guidance.find(g => g.id === id).roleId : null);
+      if (id) {
+        const g = data.guidance.find(x => x.id === id);
+        document.getElementById("guid-title").value = g.title;
+        document.getElementById("guid-icon").value = g.icon;
+        document.getElementById("guid-points").value = g.points.join("\n");
+        setTimeout(() => { document.getElementById("guid-role").value = g.roleId || ""; }, 0);
+      } else {
+        ["guid-title","guid-icon","guid-points"].forEach(f => document.getElementById(f).value = "");
+      }
+      document.getElementById("guid-modal").classList.add("open");
+    }
+
+    async function updateGuidRoles(selectedRoleId = null) {
+      const data = await getCache();
+      const branch = document.getElementById("guid-branch").value;
+      const roles = branch === "All" ? data.roles : data.roles.filter(r => r.branch === branch);
+      document.getElementById("guid-role").innerHTML =
+        `<option value="">All roles in this branch</option>` +
+        roles.map(r => `<option value="${r.id}" ${r.id === selectedRoleId ? "selected" : ""}>${r.title}</option>`).join("");
+    }
+
+    async function doSaveGuid() {
+      const id = document.getElementById("guid-id").value;
+      const roleIdVal = document.getElementById("guid-role").value;
+      const entry = {
+        title:  document.getElementById("guid-title").value.trim(),
+        branch: document.getElementById("guid-branch").value,
+        icon:   document.getElementById("guid-icon").value.trim() || "*",
+        points: document.getElementById("guid-points").value.split("\n").map(p => p.trim()).filter(Boolean),
+        roleId: roleIdVal ? parseInt(roleIdVal) : null,
+      };
+      if (!entry.title) return alert("Title is required");
+      if (!entry.points.length) return alert("Add at least one bullet point");
+      try {
+        await saveGuidance(entry, id ? parseInt(id) : null);
+        invalidateCache();
+        closeModal("guid-modal");
+        await renderGuidTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    async function doDeleteGuid(id) {
+      if (!confirm("Delete this guidance entry?")) return;
+      try {
+        await deleteGuidance(id);
+        invalidateCache();
+        await renderGuidTable();
+        await renderStats();
+      } catch (err) { alert("Error: " + err.message); }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      // Clear all inputs, selects, textareas inside the modal
+      document.querySelectorAll(`#${id} input:not([type=hidden]), #${id} textarea`).forEach(el => el.value = "");
+      document.querySelectorAll(`#${id} select`).forEach(el => el.selectedIndex = 0);
+      // Clear roadmap entries if present
+      const roadmap = document.getElementById("roadmap-entries");
+      if (roadmap && document.getElementById(id)?.contains(roadmap)) roadmap.innerHTML = "";
+    }
+
+    document.querySelectorAll(".modal-overlay").forEach(el => {
+      el.addEventListener("click", e => { if (e.target === el) el.classList.remove("open"); });
+    });
+
+    init();
+  </script>
+</body>
+</html>

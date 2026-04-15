@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Yeah - Roles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Pre-<span>Yeah</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="roles.html" class="active" data-branch-link="roles.html">Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html">Beyond</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="nav-login-btn" class="btn btn-outline btn-sm" onclick="openLoginModal()">Login</button>
+      <button class="nav-hamburger" onclick="openDrawer()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" onclick="closeDrawer()"><i class="fa fa-times"></i></button>
+      <a href="index.html"><i class="fa fa-home"></i> Home</a>
+      <a href="roles.html" class="active" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+      <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><i class="fa fa-home"></i>Home</a>
+      <a href="roles.html" class="bottom-nav-item active" data-branch-link="roles.html"><i class="fa fa-briefcase"></i>Roles</a>
+      <a href="beyond.html" class="bottom-nav-item" data-branch-link="beyond.html"><i class="fa fa-compass"></i>Beyond</a>
+      <a href="about.html" class="bottom-nav-item"><i class="fa fa-info-circle"></i>About</a>
+    </div>
+  </nav>
+
+  <div class="page-hero" id="page-hero">
+    <h1 id="hero-title">Explore <span>Roles</span></h1>
+    <p id="hero-sub">Tap any card for full guidance &amp; resources</p>
+  </div>
+
+  <!-- Branch Switcher -->
+  <div class="branch-switcher-bar" id="branch-switcher-bar" style="display:none;">
+    <div id="branch-switcher"></div>
+  </div>
+
+  <div class="section">
+    <!-- Type + Search row -->
+    <div class="filter-row">
+      <div class="type-tabs">
+        <div class="tab active" data-type="all">All</div>
+        <div class="tab" data-type="core">Core</div>
+        <div class="tab" data-type="non-core">Non-Core</div>
+      </div>
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="search" placeholder="Search roles...">
+      </div>
+    </div>
+
+    <div class="roles-grid" id="roles-grid"></div>
+    <div class="empty" id="empty-state" style="display:none;">
+      <div class="icon"><i class="fa fa-search"></i></div><p>No roles found</p>
+    </div>
+
+    <!-- Request a Role Banner -->
+    <div class="request-role-banner">
+      <div class="request-role-banner-text">
+        <i class="fa fa-lightbulb"></i>
+        <span>Can't find a desired role? <strong>Ask here</strong> and we'll consider adding it.</span>
+      </div>
+      <button class="btn btn-accent" onclick="openRequestRoleModal()">
+        <i class="fa fa-paper-plane"></i> Request a Role
+      </button>
+    </div>
+  </div>
+
+  <!-- REQUEST ROLE MODAL -->
+  <div class="modal-overlay" id="request-role-modal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <div>
+          <h2>Request a Role</h2>
+          <p class="modal-sub">Tell us what role you'd like to see added.</p>
+        </div>
+        <button class="modal-close" onclick="closeRequestRoleModal()"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="form-group">
+        <label>Role Name</label>
+        <input type="text" id="req-role-name" placeholder="e.g. Cybersecurity Analyst">
+      </div>
+      <div class="form-group">
+        <label>Branch</label>
+        <select id="req-role-branch"></select>
+      </div>
+      <div class="form-group">
+        <label>Brief Summary <span style="font-weight:400;color:var(--muted)">(what this role does)</span></label>
+        <textarea id="req-role-summary" placeholder="Describe what this role involves and why it should be added..." style="min-height:100px;"></textarea>
+      </div>
+      <p id="req-role-error" style="color:var(--danger);font-size:0.83rem;margin-bottom:0.5rem;display:none;">Please fill in both fields.</p>
+      <p id="req-role-success" style="color:#16a34a;font-size:0.83rem;margin-bottom:0.5rem;display:none;">Request submitted! Admin will review it.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeRequestRoleModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitRoleRequest()"><i class="fa fa-paper-plane"></i> Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT LOGIN MODAL -->
+  <!-- Handled by login-modal.js -->
+
+  <!-- COMMITMENT PROMPT -->
+  <div class="modal-overlay" id="role-commit-prompt">
+    <div class="modal" style="max-width:400px;text-align:center;">
+      <div style="font-size:2.2rem;margin-bottom:0.75rem;"><i class="fa fa-crosshairs"></i></div>
+      <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:0.5rem;">Quick check-in</h2>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:1rem;">
+        Are you seriously considering <strong id="commit-role-name"></strong> as a long-term career, or just exploring?
+      </p>
+      <p id="commit-cross-note" style="display:none;font-size:0.8rem;color:var(--accent);background:rgba(249,115,22,0.08);border-radius:8px;padding:0.55rem 0.75rem;margin-bottom:1rem;line-height:1.5;text-align:left;"></p>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <button class="btn btn-primary" style="width:100%;padding:0.7rem;" onclick="handleCommitChoice(true)">
+          <i class="fa fa-fire"></i> I'm committed — this is my goal
+        </button>
+        <button class="btn" style="width:100%;padding:0.7rem;background:var(--bg);border:1.5px solid var(--border);color:var(--text);" onclick="handleCommitChoice(false)">
+          <i class="fa fa-eye"></i> Just exploring for now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE DETAIL MODAL -->
+  <div class="modal-overlay" id="role-detail-modal">
+    <div class="modal modal-detail">
+      <div class="modal-header">
+        <h2 id="detail-title">Role Details</h2>
+        <button class="modal-close" onclick="closeRoleDetail()"><i class="fa fa-times"></i></button>
+      </div>
+      <div id="role-detail-content"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="role-guidance.js"></script>
+  <script src="nav.js"></script>
+  <script src="login-modal.js"></script>
+  <script>
+    initTheme();
+    const _themeBtn = document.getElementById("theme-toggle");
+    if (_themeBtn) _themeBtn.innerHTML = document.body.classList.contains("dark") ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+
+    // Called by login-modal.js after student/guide logs in — handled in role-guidance.js
+    function onUserLoggedOut() { studentBranch = null; renderRoles(); }
+
+    let branch = null;
+    let studentBranch = null;
+    let currentType = "all";
+    let searchQuery = "";
+    let _cachedData = null;
+
+    async function initPage() {
+      // Resolve student session first so branch falls back to registered branch
+      const student = await getStudentSession();
+      studentBranch = student?.branch || null;
+
+      branch = await getActiveBranchAsync();
+      if (!branch) { location.replace("index.html"); return; }
+
+      document.getElementById("hero-title").innerHTML = `${branch} <span>Roles</span>`;
+      document.getElementById("hero-sub").textContent = `Career roles for ${branch} — tap any card for full guidance & resources`;
+      document.title = `Pre-Yeah - ${branch} Roles`;
+
+      _cachedData = await getData();
+      renderRoles();
+      applyBranchToNav();
+    }
+
+    function renderRoles() {
+      const d = _cachedData;
+      if (!d) return;
+
+      let list = d.roles.filter(r => r.branch === branch);
+      if (currentType !== "all") list = list.filter(r => r.type === currentType);
+      if (searchQuery) list = list.filter(r =>
+        r.title.toLowerCase().includes(searchQuery) ||
+        r.description.toLowerCase().includes(searchQuery)
+      );
+
+      const grid  = document.getElementById("roles-grid");
+      const empty = document.getElementById("empty-state");
+
+      if (!list.length) {
+        grid.style.display = "none"; empty.style.display = "block"; return;
+      }
+      grid.style.display = "grid"; empty.style.display = "none";
+      grid.innerHTML = list.map((r, i) => {
+        const g = typeof r.guidance === "object" ? r.guidance : { overview: r.guidance };
+        const crossBranch = studentBranch && r.branch !== studentBranch;
+        return `
+          <div class="role-card ${crossBranch ? "role-card-cross" : ""}" style="--i:${i}" onclick="openRoleDetail(${r.id})">
+            <div class="role-card-top">
+              <span class="type-badge badge-${r.type}">${r.type === "core" ? "Core" : "Non-Core"}</span>
+              ${crossBranch ? `<span class="cross-branch-badge">Outside your branch</span>` : ""}
+            </div>
+            <div class="role-card-body">
+              <h3>${r.title}</h3>
+              <p>${r.description}</p>
+              <div class="role-summary">
+                <strong>Overview:</strong> ${g.overview || "Tap to view full guidance."}
+              </div>
+              <div class="role-card-footer">
+                <span class="tap-hint"><i class="fa fa-hand-pointer"></i> Tap for full guidance & resources</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".type-tabs .tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".type-tabs .tab").forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        currentType = t.dataset.type;
+        renderRoles();
+      });
+    });
+
+    document.getElementById("search").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderRoles();
+    });
+
+    initPage();
+
+    // ── Student session UI ───────────────────────────────────
+    function openStudentLoginModal() { openLoginModal(); }
+    function closeStudentLoginModal() { closeLoginModal(); }
+    async function doStudentLogout() { await _ulmLogout(); }
+
+    function openRequestRoleModal() {
+      document.getElementById("req-role-name").value = "";
+      document.getElementById("req-role-summary").value = "";
+      document.getElementById("req-role-error").style.display = "none";
+      document.getElementById("req-role-success").style.display = "none";
+      const activeBranch = branch || "";
+      const branches = _cachedData ? _cachedData.branches : [activeBranch].filter(Boolean);
+      const sel = document.getElementById("req-role-branch");
+      sel.innerHTML = branches.map(b =>
+        `<option value="${b}" ${b === activeBranch ? "selected" : ""}>${b}</option>`
+      ).join("");
+      document.getElementById("request-role-modal").classList.add("open");
+    }
+    function closeRequestRoleModal() {
+      document.getElementById("request-role-modal").classList.remove("open");
+      document.getElementById("req-role-name").value = "";
+      document.getElementById("req-role-summary").value = "";
+      document.getElementById("req-role-error").style.display = "none";
+      document.getElementById("req-role-success").style.display = "none";
+    }
+    function submitRoleRequest() {
+      const name           = document.getElementById("req-role-name").value.trim();
+      const summary        = document.getElementById("req-role-summary").value.trim();
+      const selectedBranch = document.getElementById("req-role-branch").value || branch || "Unknown";
+      const errEl = document.getElementById("req-role-error");
+      const okEl  = document.getElementById("req-role-success");
+      if (!name || !summary) { errEl.style.display = "block"; okEl.style.display = "none"; return; }
+      errEl.style.display = "none";
+      const requests = JSON.parse(localStorage.getItem("pp_role_requests") || "[]");
+      requests.push({ id: Date.now(), name, summary, branch: selectedBranch, date: new Date().toLocaleDateString() });
+      localStorage.setItem("pp_role_requests", JSON.stringify(requests));
+      okEl.style.display = "block";
+      setTimeout(closeRequestRoleModal, 1800);
+    }
+    document.getElementById("request-role-modal").addEventListener("click", function(e) {
+      if (e.target === this) closeRequestRoleModal();
+    });
+  </script>
+</body>
+</html>

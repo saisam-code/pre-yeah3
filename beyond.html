@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Yeah - Beyond</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Pre-<span>Yeah</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="roles.html" data-branch-link="roles.html">Roles</a>
+      <a href="beyond.html" class="active" data-branch-link="beyond.html">Beyond</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="nav-login-btn" class="btn btn-outline btn-sm" onclick="openLoginModal()">Login</button>
+      <button class="nav-hamburger" onclick="openDrawer()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" onclick="closeDrawer()"><i class="fa fa-times"></i></button>
+      <a href="index.html"><i class="fa fa-home"></i> Home</a>
+      <a href="roles.html" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+      <a href="beyond.html" class="active" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+      <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><i class="fa fa-home"></i>Home</a>
+      <a href="roles.html" class="bottom-nav-item" data-branch-link="roles.html"><i class="fa fa-briefcase"></i>Roles</a>
+      <a href="beyond.html" class="bottom-nav-item active" data-branch-link="beyond.html"><i class="fa fa-compass"></i>Beyond</a>
+      <a href="about.html" class="bottom-nav-item"><i class="fa fa-info-circle"></i>About</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO — same class as roles.html -->
+  <div class="page-hero">
+    <h1 id="hero-title">Beyond <span>Placements</span></h1>
+    <p id="hero-sub">Startups, higher studies, national &amp; international opportunities — tap any card for full guidance</p>
+  </div>
+
+  <!-- Branch Switcher -->
+  <div class="branch-switcher-bar" id="branch-switcher-bar" style="display:none;">
+    <div id="branch-switcher"></div>
+  </div>
+
+  <!-- FILTER ROW — tabs on desktop, select dropdown on mobile -->
+  <div class="section">
+    <div class="filter-row">
+      <!-- Desktop: tab pills -->
+      <div class="type-tabs beyond-tabs-desktop" id="beyond-tabs">
+        <div class="tab active" data-cat="all">All</div>
+        <div class="tab" data-cat="college"><i class="fa fa-school"></i> In College</div>
+        <div class="tab" data-cat="startup"><i class="fa fa-rocket"></i> Startups</div>
+        <div class="tab" data-cat="gate"><i class="fa fa-graduation-cap"></i> GATE &amp; Higher Studies</div>
+        <div class="tab" data-cat="national"><i class="fa fa-flag"></i> National</div>
+        <div class="tab" data-cat="international"><i class="fa fa-globe"></i> International</div>
+      </div>
+      <!-- Mobile: compact select -->
+      <div class="beyond-select-wrap">
+        <i class="fa fa-filter beyond-select-icon"></i>
+        <select id="beyond-cat-select" class="filter-select beyond-cat-select">
+          <option value="all">All Categories</option>
+        <option value="college">In College</option>
+          <option value="startup">Startups</option>
+          <option value="gate">GATE &amp; Higher Studies</option>
+          <option value="national">National</option>
+          <option value="international">International</option>
+        </select>
+      </div>
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="beyond-search" placeholder="Search opportunities...">
+      </div>
+    </div>
+
+    <div class="roles-grid" id="beyond-grid"></div>
+    <div class="empty" id="empty-state" style="display:none;">
+      <div class="icon"><i class="fa fa-inbox"></i></div>
+      <p>No entries found</p>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-overlay" id="beyond-detail-modal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="beyond-detail-title"></h2>
+          <p class="modal-sub" id="beyond-detail-sub"></p>
+        </div>
+        <button class="modal-close" onclick="closeBeyondDetail()"><i class="fa fa-times"></i></button>
+      </div>
+      <div id="beyond-detail-content"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="nav.js"></script>
+  <script src="login-modal.js"></script>
+  <script>
+    initTheme();
+    const _themeBtn = document.getElementById("theme-toggle");
+    if (_themeBtn) _themeBtn.innerHTML = document.body.classList.contains("dark") ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+
+    const branch = getActiveBranch();
+    if (!branch) { location.replace("index.html"); }
+
+    document.getElementById("hero-title").innerHTML = `${branch} <span>Beyond</span>`;
+    document.getElementById("hero-sub").textContent = `Startups, higher studies, national & international opportunities for ${branch} — tap any card for full guidance`;
+    document.title = `Pre-Yeah - ${branch} Beyond`;
+
+    const CAT_META = {
+      college:       { label: "In College",            icon: "fa-school",         color: "#8b5cf6" },
+      startup:       { label: "Startup",               icon: "fa-rocket",         color: "#f97316" },
+      gate:          { label: "GATE & Higher Studies",  icon: "fa-graduation-cap", color: "#7c3aed" },
+      national:      { label: "National",               icon: "fa-flag",           color: "#1a56db" },
+      international: { label: "International",          icon: "fa-globe",          color: "#059669" },
+    };
+
+    let _data      = null;
+    let _activeCat = "all";
+    let _search    = "";
+
+    async function renderCards() {
+      if (!_data) _data = await getData();
+
+      let list = _data.beyond.filter(l => l.branch === branch || l.branch === "All");
+      if (_activeCat !== "all") list = list.filter(l => l.category === _activeCat);
+      if (_search) list = list.filter(l =>
+        l.title.toLowerCase().includes(_search) ||
+        l.description.toLowerCase().includes(_search)
+      );
+
+      const grid  = document.getElementById("beyond-grid");
+      const empty = document.getElementById("empty-state");
+
+      if (!list.length) {
+        grid.innerHTML = ""; grid.style.display = "none"; empty.style.display = "block"; return;
+      }
+      grid.style.display = "grid"; empty.style.display = "none";
+
+      grid.innerHTML = list.map((l, i) => {
+        const m     = CAT_META[l.category] || { label: l.category, icon: "fa-star", color: "var(--primary)" };
+        const isAll = l.branch === "All";
+        return `
+          <div class="role-card" style="--i:${i}" onclick="openBeyondDetail(${l.id})">
+            <div class="role-card-top">
+              <span class="type-badge" style="background:${m.color}18;color:${m.color};border-radius:20px;padding:0.22rem 0.65rem;font-size:0.72rem;font-weight:600;">
+                <i class="fa ${m.icon}"></i> ${m.label}
+              </span>
+              ${isAll ? `<span class="cross-branch-badge">All Branches</span>` : ""}
+            </div>
+            <div class="role-card-body">
+              <h3>${l.title}</h3>
+              <p>${l.description}</p>
+              <div class="role-card-footer">
+                <span class="tap-hint"><i class="fa fa-hand-pointer"></i> Tap for guidance &amp; resources</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openBeyondDetail(id) {
+      const l = _data.beyond.find(x => x.id === id);
+      if (!l) return;
+      const m = CAT_META[l.category] || { label: l.category, icon: "fa-star", color: "var(--primary)" };
+
+      document.getElementById("beyond-detail-title").textContent = l.title;
+      document.getElementById("beyond-detail-sub").innerHTML =
+        `<span style="color:${m.color};font-weight:600;"><i class="fa ${m.icon}"></i> ${m.label}</span>
+         &nbsp;·&nbsp; ${l.branch === "All" ? "All Branches" : l.branch}`;
+
+      const skillsHtml = l.skills?.length
+        ? `<div class="detail-section">
+             <div class="detail-label"><i class="fa fa-wrench"></i> Key Skills</div>
+             <div class="tag-list">${l.skills.map(s => `<span class="detail-tag">${s}</span>`).join("")}</div>
+           </div>` : "";
+
+      const resourcesHtml = l.resources?.length
+        ? `<div class="detail-section">
+             <div class="detail-label"><i class="fa fa-link"></i> Resources</div>
+             <ul>${l.resources.map(r => `<li>${parseResource(r)}</li>`).join("")}</ul>
+           </div>` : "";
+
+      document.getElementById("beyond-detail-content").innerHTML = `
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.25rem;line-height:1.65;">${l.description}</p>
+        <div class="detail-two-col">
+          <div class="detail-section">
+            <div class="detail-label"><i class="fa fa-map-signs"></i> How to Get There</div>
+            <p>${l.howto}</p>
+          </div>
+          ${skillsHtml}
+        </div>
+        ${resourcesHtml}
+      `;
+      document.getElementById("beyond-detail-modal").classList.add("open");
+    }
+
+    function closeBeyondDetail() {
+      document.getElementById("beyond-detail-modal").classList.remove("open");
+    }
+
+    // Tab switching (desktop)
+    document.querySelectorAll("#beyond-tabs .tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#beyond-tabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        _activeCat = btn.dataset.cat;
+        document.getElementById("beyond-cat-select").value = _activeCat;
+        renderCards();
+      });
+    });
+
+    // Select switching (mobile)
+    document.getElementById("beyond-cat-select").addEventListener("change", e => {
+      _activeCat = e.target.value;
+      document.querySelectorAll("#beyond-tabs .tab").forEach(b =>
+        b.classList.toggle("active", b.dataset.cat === _activeCat)
+      );
+      renderCards();
+    });
+
+    // Search
+    document.getElementById("beyond-search").addEventListener("input", e => {
+      _search = e.target.value.toLowerCase().trim();
+      renderCards();
+    });
+
+    document.getElementById("beyond-detail-modal").addEventListener("click", e => {
+      if (e.target === document.getElementById("beyond-detail-modal")) closeBeyondDetail();
+    });
+
+    renderCards();
+    applyBranchToNav();
+  </script>
+</body>
+</html>

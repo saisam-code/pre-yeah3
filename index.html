@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Yeah - Find Your Career Path</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Pre-<span>Yeah</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="roles.html" data-branch-link="roles.html">Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html">Beyond</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="nav-login-btn" class="btn btn-outline btn-sm" onclick="openLoginModal()">Login</button>
+      <button class="nav-hamburger" onclick="openDrawer()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" onclick="closeDrawer()"><i class="fa fa-times"></i></button>
+      <a href="index.html" class="active"><i class="fa fa-home"></i> Home</a>
+      <a href="roles.html" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+      <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item active"><i class="fa fa-home"></i>Home</a>
+      <a href="roles.html" class="bottom-nav-item" data-branch-link="roles.html"><i class="fa fa-briefcase"></i>Roles</a>
+      <a href="beyond.html" class="bottom-nav-item" data-branch-link="beyond.html"><i class="fa fa-compass"></i>Beyond</a>
+      <a href="about.html" class="bottom-nav-item"><i class="fa fa-info-circle"></i>About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="landing-hero-wrap">
+    <div class="landing-hero">
+      <!-- Left: Text Content -->
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <i class="fa fa-compass"></i> Your Career Compass
+        </div>
+        <h1 class="hero-headline" id="hero-title">Welcome to <span>Pre-Yeah</span></h1>
+        <p class="hero-subtext" id="hero-sub">Discover roles, leadership opportunities, and career guidance tailored to your engineering branch. Pick your branch below to explore everything in one place.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" onclick="document.querySelector('.branch-section').scrollIntoView({behavior:'smooth'})">
+            <i class="fa fa-compass"></i> Explore Branches
+          </button>
+          <button class="btn btn-outline" id="hero-signin-btn" onclick="openLoginModal()">
+            <i class="fa fa-user"></i> Sign In
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Stats Bento + Ticker -->
+      <div class="hero-right">
+        <div class="hero-glow"></div>
+        <div class="hero-stats-bento">
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-branches">5</div>
+            <div class="hero-stat-label">Branches</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-roles">6</div>
+            <div class="hero-stat-label">Roles</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-leadership">10</div>
+            <div class="hero-stat-label">Beyond Paths</div>
+          </div>
+        </div>
+        <div class="hero-ticker">
+          <div class="hero-ticker-icon"><i class="fa fa-chart-line"></i></div>
+          <div class="hero-ticker-text">
+            <strong>Here:</strong> career options made easy
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCH CARDS -->
+  <section class="branch-section">
+    <div class="section-label" id="branch-section-label">Select Your Branch</div>
+    <div class="branch-grid" id="branch-grid"></div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="nav.js"></script>
+  <script src="login-modal.js"></script>
+  <script>
+    initTheme();
+    const _themeBtn = document.getElementById("theme-toggle");
+    if (_themeBtn) _themeBtn.innerHTML = document.body.classList.contains("dark") ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+
+    const BRANCH_META = {
+      CSE:   { icon: '<i class="fa fa-laptop-code"></i>', color: "#1a56db", desc: "Computer Science & Engineering" },
+      ECE:   { icon: '<i class="fa fa-satellite-dish"></i>', color: "#7c3aed", desc: "Electronics & Communication" },
+      EEE:   { icon: '<i class="fa fa-bolt"></i>', color: "#d97706", desc: "Electrical & Electronics" },
+      MECH:  { icon: '<i class="fa fa-gears"></i>', color: "#059669", desc: "Mechanical Engineering" },
+      CIVIL: { icon: '<i class="fa fa-building"></i>', color: "#dc2626", desc: "Civil Engineering" },
+    };
+    function getBranchMeta(b) {
+      return BRANCH_META[b] || { icon: '<i class="fa fa-graduation-cap"></i>', color: "var(--primary)", desc: b + " Engineering" };
+    }
+
+    async function renderStats(d) {
+      document.getElementById("stat-branches").textContent = d.branches.length;
+      document.getElementById("stat-roles").textContent = d.roles.length;
+      document.getElementById("stat-leadership").textContent = d.beyond.length;
+    }
+
+    function renderBranches(d, studentBranch) {
+      document.getElementById("branch-grid").innerHTML = d.branches.map((b, i) => {
+        const m = getBranchMeta(b);
+        const roleCount = d.roles.filter(r => r.branch === b).length;
+        const leadCount = d.beyond.filter(l => l.branch === b || l.branch === "All").length;
+        const isOwn = b === studentBranch;
+        return `
+          <div class="branch-card ${isOwn ? "branch-card-own" : ""}" style="--i:${i};--bcolor:${m.color}" onclick="selectBranch('${b}')">
+            ${isOwn ? `<div class="branch-own-badge">Your Branch</div>` : ""}
+            <div class="branch-icon">${m.icon}</div>
+            <div class="branch-name">${b}</div>
+            <div class="branch-desc">${m.desc}</div>
+            <div class="branch-counts">
+              <span>${roleCount} roles</span>
+              <span>${leadCount} leadership</span>
+            </div>
+            <div class="branch-arrow"><i class="fa fa-arrow-right"></i></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      const [d, student] = await Promise.all([getData(), getStudentSession()]);
+      renderStats(d);
+      if (student) {
+        document.getElementById("hero-title").innerHTML = `Welcome back, <span>${student.name.split(" ")[0]}</span>`;
+        document.getElementById("hero-sub").textContent = `Here's your ${student.branch} career hub. Jump straight in or explore other branches.`;
+        document.getElementById("branch-section-label").textContent = "Your Branch & More";
+        renderBranches(d, student.branch);
+        setActiveBranch(student.branch);
+        
+        // Hide Sign In button when logged in
+        const signInBtn = document.getElementById("hero-signin-btn");
+        if (signInBtn) signInBtn.style.display = "none";
+      } else {
+        renderBranches(d, null);
+      }
+      applyBranchToNav();
+    }
+
+    init();
+
+    function selectBranch(b) {
+      setActiveBranch(b);
+      location.href = `roles.html?branch=${b}`;
+    }
+
+    // Scroll-triggered animations for branch cards
+    const _obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); _obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".branch-section").forEach(el => { el.classList.add("anim-on-scroll"); _obs.observe(el); });
+  </script>
+</body>
+</html>

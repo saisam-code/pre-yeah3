@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Yeah - Guide Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Pre-<span>Yeah</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="roles.html" data-branch-link="roles.html">Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html">Beyond</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="nav-login-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="openLoginModal()">Login</button>
+      <button class="nav-hamburger" onclick="openDrawer()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" onclick="closeDrawer()"><i class="fa fa-times"></i></button>
+      <a href="index.html"><i class="fa fa-home"></i> Home</a>
+      <a href="roles.html" data-branch-link="roles.html"><i class="fa fa-briefcase"></i> Roles</a>
+      <a href="beyond.html" data-branch-link="beyond.html"><i class="fa fa-compass"></i> Beyond</a>
+      <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><i class="fa fa-home"></i>Home</a>
+      <a href="roles.html" class="bottom-nav-item" data-branch-link="roles.html"><i class="fa fa-briefcase"></i>Roles</a>
+      <a href="beyond.html" class="bottom-nav-item" data-branch-link="beyond.html"><i class="fa fa-compass"></i>Beyond</a>
+      <a href="about.html" class="bottom-nav-item"><i class="fa fa-info-circle"></i>About</a>
+    </div>
+  </nav>
+
+  <!-- LOGIN SCREEN -->
+  <div id="guide-login-screen" style="display:none;">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div style="font-size:2rem;margin-bottom:0.5rem;"><i class="fa fa-compass"></i></div>
+        <h2>Guide Login</h2>
+        <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1.25rem;">Sign in with your approved guide account.</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="g-login-email" placeholder="guide@college.edu">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="g-login-pass" placeholder="••••••••">
+            <button type="button" class="pass-eye" onclick="ulmTogglePass('g-login-pass',this)" tabindex="-1"><i class="fa fa-eye"></i></button>
+          </div>
+        </div>
+        <p id="g-login-error" style="color:#ef4444;font-size:0.85rem;margin-bottom:0.75rem;display:none;"></p>
+        <button class="btn btn-primary" style="width:100%" onclick="doGuideLogin()">Login</button>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;text-align:center;">
+          Not registered? <a href="index.html" onclick="openLoginModal()" style="color:var(--primary)">Register as a Guide</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE PANEL -->
+  <div id="guide-panel" style="display:none;">
+
+    <!-- Mobile section nav -->
+    <div class="mobile-section-nav" id="guide-mobile-nav">
+      <button class="msn-btn active" onclick="gShowSection('dashboard')"><i class="fa fa-chart-bar"></i> Dashboard</button>
+      <button class="msn-btn" onclick="gShowSection('roles')"><i class="fa fa-crosshairs"></i> My Roles</button>
+      <button class="msn-btn" onclick="gShowSection('guidance')"><i class="fa fa-map"></i> Guidance</button>
+    </div>
+
+    <div class="admin-layout">
+      <div class="sidebar">
+        <h3 id="guide-sidebar-title">Guide Panel</h3>
+        <div class="sidebar-link active" onclick="gShowSection('dashboard')"><i class="fa fa-chart-bar"></i> Dashboard</div>
+        <div class="sidebar-link" onclick="gShowSection('roles')"><i class="fa fa-crosshairs"></i> My Roles</div>
+        <div class="sidebar-link" onclick="gShowSection('guidance')"><i class="fa fa-map"></i> Guidance</div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- DASHBOARD -->
+        <div id="g-sec-dashboard">
+          <h2 id="g-dash-title">Guide Dashboard</h2>
+          <div class="stats" id="g-stats"></div>
+          <div id="g-guide-info" style="margin-top:1.5rem;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:1.25rem;"></div>
+        </div>
+
+        <!-- ROLES -->
+        <div id="g-sec-roles" style="display:none;">
+          <div class="admin-header">
+            <h2>Roles in My Branch</h2>
+            <button class="btn btn-primary" onclick="gOpenRoleModal()">+ Add Role</button>
+          </div>
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Type</th><th>Added By</th><th>Actions</th></tr></thead>
+            <tbody id="g-roles-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- GUIDANCE -->
+        <div id="g-sec-guidance" style="display:none;">
+          <div class="admin-header">
+            <h2>Guidance Entries</h2>
+            <button class="btn btn-primary" onclick="gOpenGuidModal()">+ Add Entry</button>
+          </div>
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody id="g-guid-tbody"></tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE MODAL (Guide) -->
+  <div class="modal-overlay" id="g-role-modal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <h2 id="g-role-modal-title">Add Role</h2>
+        <button class="modal-close" onclick="gCloseModal('g-role-modal')"><i class="fa fa-times"></i></button>
+      </div>
+      <input type="hidden" id="g-role-id">
+      <div class="role-form-section">
+        <div class="role-form-section-title">Basic Info</div>
+        <div class="form-group">
+          <label>Role Title</label>
+          <input type="text" id="g-role-title" placeholder="e.g. Software Engineer">
+        </div>
+        <div class="form-group">
+          <label>Branch</label>
+          <input type="text" id="g-role-branch-display" readonly style="background:var(--bg);color:var(--muted);">
+          <input type="hidden" id="g-role-branch">
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="g-role-type">
+            <option value="core">Core</option>
+            <option value="non-core">Non-Core</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="g-role-desc" placeholder="Brief description" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+      <div class="role-form-section">
+        <div class="role-form-section-title">Guidance</div>
+        <div class="form-group">
+          <label>Overview</label>
+          <textarea id="g-role-overview" placeholder="Short summary shown on the role card" style="min-height:60px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Steps to Get There <span class="label-hint">(one per line)</span></label>
+          <textarea id="g-role-steps" placeholder="Master DSA&#10;Build projects" style="min-height:80px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Key Skills <span class="label-hint">(one per line)</span></label>
+          <textarea id="g-role-skills" placeholder="Python&#10;SQL"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Resources <span class="label-hint">(Label|https://url per line)</span></label>
+          <textarea id="g-role-resources" placeholder="LeetCode|https://leetcode.com"></textarea>
+        </div>
+      </div>
+
+      <!-- ROADMAP SECTION -->
+      <div class="role-form-section">
+        <div class="role-form-section-title" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Roadmap <span class="label-hint">— year-by-year milestones for this role</span></span>
+          <button class="btn btn-primary btn-sm" type="button" onclick="gAddRoadmapEntry()">+ Add Step</button>
+        </div>
+        <div id="g-roadmap-entries"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="gCloseModal('g-role-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="gDoSaveRole()">Save Role</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDANCE MODAL (Guide) -->
+  <div class="modal-overlay" id="g-guid-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="g-guid-modal-title">Add Guidance Entry</h2>
+        <button class="modal-close" onclick="gCloseModal('g-guid-modal')"><i class="fa fa-times"></i></button>
+      </div>
+      <input type="hidden" id="g-guid-id">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="g-guid-title" placeholder="e.g. Year 1 — Explore">
+      </div>
+      <div class="form-group">
+        <label>Role <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <select id="g-guid-role"><option value="">All roles in my branch</option></select>
+      </div>
+      <div class="form-group">
+        <label>Icon (text label)</label>
+        <input type="text" id="g-guid-icon" placeholder="e.g. target" maxlength="20">
+      </div>
+      <div class="form-group">
+        <label>Bullet Points <span class="label-hint">(one per line)</span></label>
+        <textarea id="g-guid-points" placeholder="Learn C/C++&#10;Build a GitHub profile" style="min-height:100px;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="gCloseModal('g-guid-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="gDoSaveGuid()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="supabase.js"></script>
+  <script src="nav.js"></script>
+  <script src="login-modal.js"></script>
+  <script>
+    initTheme();
+    const _themeBtn = document.getElementById("theme-toggle");
+    if (_themeBtn) _themeBtn.innerHTML = document.body.classList.contains("dark") ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+
+    // Called by login-modal.js on logout
+    function onUserLoggedOut() { location.reload(); }
+
+    function ulmTogglePass(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.querySelector("i").className = isHidden ? "fa fa-eye-slash" : "fa fa-eye";
+    }
+
+    let _guide = null;
+    let _gData = null;
+
+    document.getElementById("g-login-pass").addEventListener("keydown", e => { if (e.key === "Enter") doGuideLogin(); });
+
+    async function doGuideLogin() {
+      const email = document.getElementById("g-login-email").value.trim();
+      const pass  = document.getElementById("g-login-pass").value;
+      const errEl = document.getElementById("g-login-error");
+      errEl.style.display = "none";
+      try {
+        _guide = await guideLogin(email, pass);
+        showGuidePanel();
+      } catch(e) { errEl.textContent = e.message; errEl.style.display = "block"; }
+    }
+
+    async function doGuideLogout() {
+      await guideLogout();
+      location.reload();
+    }
+
+    async function initGuide() {
+      // Show a loading state while checking session
+      document.getElementById("guide-login-screen").style.display = "none";
+      document.getElementById("guide-panel").style.display = "none";
+      _guide = await getGuideSession();
+      if (_guide) {
+        showGuidePanel();
+      } else {
+        document.getElementById("guide-login-screen").style.display = "block";
+      }
+    }
+
+    async function showGuidePanel() {
+      document.getElementById("guide-login-screen").style.display = "none";
+      document.getElementById("guide-panel").style.display = "block";
+      document.getElementById("guide-sidebar-title").textContent = `${_guide.branch} Guide`;
+      document.title = `Pre-Yeah - ${_guide.name} Guide Panel`;
+      _gData = await getData();
+      
+      // Refresh nav to show guide dropdown
+      if (typeof _ulmRefreshNavState === 'function') {
+        await _ulmRefreshNavState();
+      }
+      
+      await gShowSection("dashboard");
+    }
+
+    function gShowSection(name) {
+      ["dashboard","roles","guidance"].forEach(s => {
+        document.getElementById(`g-sec-${s}`).style.display = s === name ? "block" : "none";
+      });
+      document.querySelectorAll(".sidebar-link").forEach((el, i) => {
+        el.classList.toggle("active", ["dashboard","roles","guidance"][i] === name);
+      });
+      document.querySelectorAll("#guide-mobile-nav .msn-btn").forEach((el, i) => {
+        el.classList.toggle("active", ["dashboard","roles","guidance"][i] === name);
+      });
+      if (name === "dashboard") gRenderDashboard();
+      if (name === "roles")     gRenderRoles();
+      if (name === "guidance")  gRenderGuidance();
+    }
+
+    function gRenderDashboard() {
+      const myRoles    = _gData.roles.filter(r => r.branch === _guide.branch);
+      const myGuid     = _gData.guidance.filter(g => g.branch === _guide.branch && !g.roleId);
+      const myRoadmaps = _gData.guidance.filter(g => g.branch === _guide.branch && g.roleId);
+      document.getElementById("g-dash-title").textContent = `${_guide.branch} Guide Dashboard`;
+      document.getElementById("g-stats").innerHTML = `
+        <div class="stat-card" onclick="gShowSection('roles')" style="cursor:pointer;">
+          <div class="num">${myRoles.length}</div><div class="label">Roles in Branch</div>
+        </div>
+        <div class="stat-card" onclick="gShowSection('guidance')" style="cursor:pointer;">
+          <div class="num">${myGuid.length}</div><div class="label">Guidance Entries</div>
+        </div>
+        <div class="stat-card" onclick="gShowSection('roles')" style="cursor:pointer;">
+          <div class="num">${myRoadmaps.length}</div><div class="label">Roadmap Steps</div>
+        </div>
+      `;
+      document.getElementById("g-guide-info").innerHTML = `
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <div style="font-size:2.5rem;"><i class="fa fa-compass"></i></div>
+          <div>
+            <div style="font-weight:800;font-size:1.1rem;color:var(--text)">${_guide.name}</div>
+            <div style="font-size:0.85rem;color:var(--muted);margin-top:0.2rem;">
+              <span class="branch-tag">${_guide.branch}</span>
+              <span style="margin-left:0.5rem;">Guiding: <strong>${(_guide.role_names || [_guide.role_name] || []).filter(Boolean).join(", ")}</strong></span>
+            </div>
+            ${_guide.bio ? `<div style="font-size:0.83rem;color:var(--muted);margin-top:0.5rem;line-height:1.55;">${_guide.bio}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function gRenderRoles() {
+      const myRoles = _gData.roles.filter(r => r.branch === _guide.branch);
+      document.getElementById("g-roles-tbody").innerHTML = myRoles.map(r => `
+        <tr>
+          <td><strong>${r.title}</strong></td>
+          <td><span class="type-badge badge-${r.type}">${r.type === "core" ? "Core" : "Non-Core"}</span></td>
+          <td style="font-size:0.8rem;color:var(--muted);">—</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" onclick="gOpenRoleModal(${r.id})">Edit</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted)">No roles in your branch yet</td></tr>`;
+    }
+
+    function gRenderGuidance() {
+      const myGuid = _gData.guidance.filter(g => g.branch === _guide.branch);
+      // Populate role dropdown
+      const myRoles = _gData.roles.filter(r => r.branch === _guide.branch);
+      document.getElementById("g-guid-role").innerHTML =
+        `<option value="">All roles in my branch</option>` +
+        myRoles.map(r => `<option value="${r.id}">${r.title}</option>`).join("");
+
+      document.getElementById("g-guid-tbody").innerHTML = myGuid.map(g => {
+        const roleName = g.roleId ? (_gData.roles.find(r => r.id === g.roleId)?.title || "—") : "All roles";
+        return `
+          <tr>
+            <td>${g.icon} ${g.title}</td>
+            <td style="font-size:0.8rem;color:var(--muted)">${roleName}</td>
+            <td>
+              <div class="table-actions">
+                <button class="btn btn-outline btn-sm" onclick="gOpenGuidModal(${g.id})">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="gDoDeleteGuid(${g.id})">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="3" style="text-align:center;color:var(--muted)">No guidance entries yet</td></tr>`;
+    }
+
+    // ── Role CRUD ──
+    function gOpenRoleModal(id = null) {
+      document.getElementById("g-role-modal-title").textContent = id ? "Edit Role" : "Add Role";
+      document.getElementById("g-role-id").value = id || "";
+      document.getElementById("g-role-branch").value = _guide.branch;
+      document.getElementById("g-role-branch-display").value = _guide.branch;
+      document.getElementById("g-roadmap-entries").innerHTML = "";
+      if (id) {
+        const r = _gData.roles.find(x => x.id === id);
+        const g = r.guidance || {};
+        document.getElementById("g-role-title").value    = r.title;
+        document.getElementById("g-role-type").value     = r.type;
+        document.getElementById("g-role-desc").value     = r.description;
+        document.getElementById("g-role-overview").value = g.overview || "";
+        document.getElementById("g-role-steps").value    = (g.steps || []).join("\n");
+        document.getElementById("g-role-skills").value   = (g.skills || []).join("\n");
+        document.getElementById("g-role-resources").value= (g.resources || []).join("\n");
+        // Load existing roadmap entries for this role
+        const existing = _gData.guidance.filter(gd => gd.roleId === r.id);
+        existing.forEach(gd => gAddRoadmapEntry(gd));
+      } else {
+        ["g-role-title","g-role-desc","g-role-overview","g-role-steps","g-role-skills","g-role-resources"].forEach(f => document.getElementById(f).value = "");
+      }
+      document.getElementById("g-role-modal").classList.add("open");
+    }
+
+    function gAddRoadmapEntry(data = null) {
+      const container = document.getElementById("g-roadmap-entries");
+      const idx = container.children.length;
+      const div = document.createElement("div");
+      div.className = "roadmap-entry";
+      div.dataset.guidId = data?.id || "";
+      div.innerHTML = `
+        <div class="roadmap-entry-header">
+          <input class="re-icon" type="text" placeholder="e.g. target" maxlength="20" value="${data?.icon || ""}">
+          <input class="re-title" type="text" placeholder="e.g. Year 1 — Explore" value="${data?.title || ""}">
+          <button type="button" class="roadmap-entry-remove" onclick="this.closest('.roadmap-entry').remove()">
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+        <textarea class="re-points" placeholder="One bullet point per line&#10;Learn C/C++&#10;Build a GitHub profile">${data?.points?.join("\n") || ""}</textarea>
+      `;
+      container.appendChild(div);
+    }
+
+    async function gDoSaveRole() {
+      const idStr = document.getElementById("g-role-id").value;
+      const roleId = idStr ? parseInt(idStr) : null;
+      const toLines = fid => document.getElementById(fid).value.split("\n").map(s => s.trim()).filter(Boolean);
+      const role = {
+        title:       document.getElementById("g-role-title").value.trim(),
+        branch:      _guide.branch,
+        type:        document.getElementById("g-role-type").value,
+        description: document.getElementById("g-role-desc").value.trim(),
+        guidance: {
+          overview:  document.getElementById("g-role-overview").value.trim(),
+          steps:     toLines("g-role-steps"),
+          skills:    toLines("g-role-skills"),
+          resources: toLines("g-role-resources"),
+        },
+      };
+      if (!role.title) return alert("Title is required");
+      try {
+        const saved = await saveRole(role, roleId);
+        const savedId = saved?.id || roleId;
+
+        // Save roadmap entries
+        const entries = document.querySelectorAll("#g-roadmap-entries .roadmap-entry");
+        for (const entry of entries) {
+          const existingId = entry.dataset.guidId ? parseInt(entry.dataset.guidId) : null;
+          const icon   = entry.querySelector(".re-icon").value.trim() || "*";
+          const title  = entry.querySelector(".re-title").value.trim();
+          const points = entry.querySelector(".re-points").value.split("\n").map(p => p.trim()).filter(Boolean);
+          if (!title || !points.length) continue;
+          await saveGuidance({ title, branch: _guide.branch, icon, points, roleId: savedId }, existingId);
+        }
+
+        _gData = await getData();
+        gCloseModal("g-role-modal");
+        gRenderRoles();
+        gRenderDashboard();
+      } catch(e) { alert("Error: " + e.message); }
+    }
+
+    // ── Guidance CRUD ──
+    function gOpenGuidModal(id = null) {
+      document.getElementById("g-guid-modal-title").textContent = id ? "Edit Guidance" : "Add Guidance";
+      document.getElementById("g-guid-id").value = id || "";
+      if (id) {
+        const g = _gData.guidance.find(x => x.id === id);
+        document.getElementById("g-guid-title").value  = g.title;
+        document.getElementById("g-guid-icon").value   = g.icon;
+        document.getElementById("g-guid-points").value = g.points.join("\n");
+        setTimeout(() => { document.getElementById("g-guid-role").value = g.roleId || ""; }, 0);
+      } else {
+        ["g-guid-title","g-guid-icon","g-guid-points"].forEach(f => document.getElementById(f).value = "");
+      }
+      document.getElementById("g-guid-modal").classList.add("open");
+    }
+
+    async function gDoSaveGuid() {
+      const id = document.getElementById("g-guid-id").value;
+      const roleIdVal = document.getElementById("g-guid-role").value;
+      const entry = {
+        title:  document.getElementById("g-guid-title").value.trim(),
+        branch: _guide.branch,
+        icon:   document.getElementById("g-guid-icon").value.trim() || "*",
+        points: document.getElementById("g-guid-points").value.split("\n").map(p => p.trim()).filter(Boolean),
+        roleId: roleIdVal ? parseInt(roleIdVal) : null,
+      };
+      if (!entry.title) return alert("Title is required");
+      if (!entry.points.length) return alert("Add at least one bullet point");
+      try {
+        await saveGuidance(entry, id ? parseInt(id) : null);
+        _gData = await getData();
+        gCloseModal("g-guid-modal");
+        gRenderGuidance();
+        gRenderDashboard();
+      } catch(e) { alert("Error: " + e.message); }
+    }
+
+    async function gDoDeleteGuid(id) {
+      if (!confirm("Delete this guidance entry?")) return;
+      try {
+        await deleteGuidance(id);
+        _gData = await getData();
+        gRenderGuidance();
+        gRenderDashboard();
+      } catch(e) { alert("Error: " + e.message); }
+    }
+
+    function gCloseModal(id) {
+      document.getElementById(id).classList.remove("open");
+      document.querySelectorAll(`#${id} input:not([type=hidden]), #${id} textarea`).forEach(el => el.value = "");
+      document.querySelectorAll(`#${id} select`).forEach(el => el.selectedIndex = 0);
+    }
+    document.querySelectorAll(".modal-overlay").forEach(el => {
+      el.addEventListener("click", e => { if (e.target === el) el.classList.remove("open"); });
+    });
+
+    initGuide();
+  </script>
+</body>
+</html>
